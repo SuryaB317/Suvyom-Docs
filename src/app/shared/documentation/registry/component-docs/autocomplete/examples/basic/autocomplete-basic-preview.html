@@ -1,0 +1,14 @@
+<div class="autocomplete-basic">
+  <suv-autocomplete
+    label="Select a country"
+    [options]="countries"
+    [(ngModel)]="selectedCountry"
+    placeholder="Search countries..."
+  />
+
+  @if (selectedCountry) {
+    <p class="selected-value">
+      Selected country code: <strong>{{ selectedCountry }}</strong>
+    </p>
+  }
+</div>

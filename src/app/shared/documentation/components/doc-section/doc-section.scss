@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.doc-section {
+  padding: 2rem 0;
+  scroll-margin-top: 6rem;
+}
+
+.doc-section__header {
+  margin-bottom: 1.5rem;
+}
+
+.doc-section__title {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 1.5rem;
+  font-weight: 650;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.doc-section__description {
+  max-width: 760px;
+  margin: 0.625rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.doc-section__content {
+  min-width: 0;
+}

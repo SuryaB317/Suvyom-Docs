@@ -1,0 +1,156 @@
+<div class="gallery-page">
+  <header class="gallery-header">
+    <a class="gallery-brand" routerLink="/" aria-label="Suvyom UI home">
+      <span class="brand-mark">S</span>
+      <span>Suvyom UI</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a routerLink="/" >Home</a>
+      <a routerLink="/getting-started">Documentation</a>
+    </nav>
+
+    <button
+      class="theme-toggle"
+      type="button"
+      [attr.aria-label]="
+        theme() === 'light'
+          ? 'Switch to dark theme'
+          : 'Switch to light theme'
+      "
+      [attr.title]="theme() === 'light' ? 'Dark mode' : 'Light mode'"
+      (click)="toggleTheme()"
+    >
+      @if (theme() === 'light') {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z" />
+        </svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"
+          />
+        </svg>
+      }
+    </button>
+  </header>
+
+  <main class="gallery-main">
+    <section class="gallery-intro">
+      <span class="section-kicker">COMPONENT LIBRARY</span>
+
+      <h1>Components</h1>
+
+      <p>
+        Explore reusable Angular components built to help you create
+        consistent, accessible and beautiful interfaces.
+      </p>
+
+      <div class="component-count">
+        <strong>{{ visibleComponentCount() }}</strong>
+        <span>
+          {{ visibleComponentCount() === 1 ? 'component' : 'components' }}
+          available
+        </span>
+      </div>
+    </section>
+
+    <section class="gallery-browser" aria-label="Browse components">
+      <div class="search-wrapper">
+        <input
+          type="search"
+          class="component-search"
+          placeholder="Search components..."
+          aria-label="Search components"
+          [value]="searchQuery()"
+          (input)="updateSearch($event)"
+        />
+
+        @if (searchQuery()) {
+          <button
+            type="button"
+            class="clear-search"
+            aria-label="Clear search"
+            (click)="clearSearch()"
+          >
+            Clear
+          </button>
+        }
+      </div>
+
+      <div class="category-filters" aria-label="Filter by category">
+        <button
+          type="button"
+          class="category-filter"
+          [class.active]="selectedCategory() === 'all'"
+          [attr.aria-pressed]="selectedCategory() === 'all'"
+          (click)="selectCategory('all')"
+        >
+          All components
+        </button>
+
+        @for (category of categories; track category.slug) {
+          <button
+            type="button"
+            class="category-filter"
+            [class.active]="selectedCategory() === category.slug"
+            [attr.aria-pressed]="selectedCategory() === category.slug"
+            (click)="selectCategory(category.slug)"
+          >
+            {{ category.name }}
+          </button>
+        }
+      </div>
+
+      @if (filteredCategories().length > 0) {
+        <div class="component-categories">
+          @for (category of filteredCategories(); track category.slug) {
+            <section class="component-category">
+              <div class="category-heading">
+                <h2>{{ category.name }}</h2>
+                <span>{{ category.components.length }}</span>
+              </div>
+
+              <div class="component-grid">
+                @for (component of category.components; track component.slug) {
+                  <a
+                    class="component-card"
+                    [routerLink]="['/components', component.slug]"
+                  >
+                    <div class="component-card__top">
+                      <h3>{{ component.name }}</h3>
+                      <!-- <span class="card-arrow" aria-hidden="true">↗</span> -->
+                    </div>
+
+                    <p>{{ component.description }}</p>
+
+                    <span class="component-card__category">
+                      {{ component.category }}
+                    </span>
+                  </a>
+                }
+              </div>
+            </section>
+          }
+        </div>
+      } @else {
+        <div class="empty-state">
+          <h2>No components found</h2>
+          <p>
+            We couldn't find any components matching your search.
+            Try another name or category.
+          </p>
+          <button type="button" (click)="clearSearch()">
+            Clear filters
+          </button>
+        </div>
+      }
+    </section>
+  </main>
+
+  <footer class="gallery-footer">
+    <span>Suvyom UI</span>
+    <span>Reusable Angular Components</span>
+  </footer>
+</div>

@@ -1,0 +1,95 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.doc-api-table {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.doc-api-table__section {
+  min-width: 0;
+}
+
+.doc-api-table__heading {
+  margin: 0 0 1rem;
+  color: var(--color-text);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.doc-api-table__wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th,
+td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+
+th {
+  color: var(--color-text-secondary);
+  background: var(--color-surface-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+td {
+  color: var(--color-text);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.doc-api-table__name,
+.doc-api-table__type,
+.doc-api-table__default {
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.doc-api-table__name {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.doc-api-table__type,
+.doc-api-table__default {
+  color: var(--color-text-secondary);
+}
+
+.doc-api-table__required {
+  display: inline-block;
+  margin-left: 0.375rem;
+  padding: 0.125rem 0.375rem;
+  color: var(--color-primary);
+  background: var(--color-primary-subtle);
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.doc-api-table__description {
+  min-width: 220px;
+  color: var(--color-text-secondary);
+}

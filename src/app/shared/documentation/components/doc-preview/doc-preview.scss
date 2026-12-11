@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.doc-preview {
+  width: 100%;
+  min-width: 0;
+  padding: 1.5rem;
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+}
+
+.doc-preview__content {
+  width: 100%;
+  min-width: 0;
+}
+
+.autocomplete-preview {
+  width: 100%;
+  max-width: 420px;
+}
+
+.selected-value {
+  margin: 16px 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary, #64687b);
+}

@@ -1,0 +1,187 @@
+
+<div class="landing-page">
+  <header class="site-header">
+    <a class="brand" routerLink="/" aria-label="Suvyom UI home">
+      <span class="brand-mark">S</span>
+      <span>Suvyom UI</span>
+    </a>
+
+    <nav class="header-nav" aria-label="Main navigation">
+      <a routerLink="/components">Components</a>
+      <a routerLink="/getting-started">Documentation</a>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer">
+        GitHub ↗
+      </a>
+
+      <button
+  class="theme-toggle"
+  type="button"
+  [attr.aria-label]="theme() === 'light' ? 'Switch to dark theme' : 'Switch to light theme'"
+  [attr.title]="theme() === 'light' ? 'Dark mode' : 'Light mode'"
+  (click)="toggleTheme()"
+>
+  @if (theme() === 'light') {
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5a8.5 8.5 0 1 0 12 12Z" />
+    </svg>
+  } @else {
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+    </svg>
+  }
+</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="eyebrow-dot"></span>
+          ANGULAR COMPONENT LIBRARY
+        </div>
+
+        <h1>
+          Build better interfaces.
+          <span>One component at a time.</span>
+        </h1>
+
+        <p class="hero-description">
+          A growing collection of reusable Angular components,
+          designed to help you build consistent, accessible,
+          and beautiful user interfaces.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" routerLink="/components">
+            Browse components
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a class="button button-secondary" routerLink="/getting-started">
+            Get started
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span>Reusable</span>
+          <span class="meta-separator"></span>
+          <span>Customizable</span>
+          <span class="meta-separator"></span>
+          <span>Angular focused</span>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Component preview illustration">
+        <div class="visual-window">
+          <div class="window-bar">
+            <div class="window-dots">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <span class="window-label">suvyom-ui</span>
+          </div>
+
+          <div class="visual-content">
+            <div class="visual-caption">BUTTON COMPONENT</div>
+            <div class="preview-heading">Make it happen.</div>
+            <p class="preview-description">
+              Simple building blocks for your next great idea.
+            </p>
+
+            <div class="preview-buttons">
+              <span class="preview-button primary">Primary action</span>
+              <span class="preview-button secondary">Secondary</span>
+            </div>
+
+            <div class="preview-divider"></div>
+
+            <div class="preview-field-label">YOUR EMAIL</div>
+            <div class="preview-input">hello@example.com</div>
+
+            <div class="preview-bottom">
+              <span class="preview-status"></span>
+              Thoughtfully designed components
+            </div>
+          </div>
+        </div>
+
+        <div class="floating-note note-top">
+          <span class="note-icon">✳</span>
+          <span>Reusable by design</span>
+        </div>
+
+        <div class="floating-note note-bottom">
+          <span class="note-check">✓</span>
+          <span>Built for Angular</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro-section">
+      <div class="section-heading">
+        <span class="section-kicker">EXPLORE SUVYOM</span>
+        <h2>Everything you need to build.</h2>
+        <p>
+          Discover the building blocks that make creating interfaces
+          simpler and more consistent.
+        </p>
+      </div>
+
+      <div class="feature-grid">
+        <a class="feature-card" routerLink="/components">
+          <div class="feature-number">01</div>
+          <div class="feature-icon">▦</div>
+          <h3>Component library</h3>
+          <p>
+            Explore a growing collection of UI components for your
+            Angular applications.
+          </p>
+          <span class="feature-link">Explore components →</span>
+        </a>
+
+        <a class="feature-card" routerLink="/getting-started">
+          <div class="feature-number">02</div>
+          <div class="feature-icon">⌘</div>
+          <h3>Developer friendly</h3>
+          <p>
+            Get started with installation instructions and
+            implementation guidance.
+          </p>
+          <span class="feature-link">Read the documentation →</span>
+        </a>
+
+        <a class="feature-card" routerLink="/components">
+          <div class="feature-number">03</div>
+          <div class="feature-icon">◇</div>
+          <h3>Flexible by nature</h3>
+          <p>
+            Build interfaces with reusable components and
+            consistent design foundations.
+          </p>
+          <span class="feature-link">Discover the library →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="closing-section">
+      <div>
+        <span class="section-kicker">READY TO EXPLORE?</span>
+        <h2>Your next interface starts here.</h2>
+        <p>Find the right components for your next Angular project.</p>
+      </div>
+
+      <a class="button button-primary" routerLink="/components">
+        Explore all components →
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" routerLink="/">Suvyom UI</a>
+    <span>Built for developers. Made for better interfaces.</span>
+    <span>© 2026 Suvyom UI</span>
+  </footer>
+</div>

@@ -1,0 +1,104 @@
+
+<article class="doc-example">
+  <header class="example-header">
+    <div class="example-heading">
+      <h3>{{ example.title }}</h3>
+      <p>{{ example.description }}</p>
+    </div>
+
+    <div class="view-switch">
+      <button
+        type="button"
+        [class.active]="activeView === 'preview'"
+        (click)="activeView = 'preview'"
+      >
+        Preview
+      </button>
+
+      <button
+        type="button"
+        [class.active]="activeView === 'code'"
+        (click)="activeView = 'code'"
+      >
+        Code
+      </button>
+    </div>
+  </header>
+
+ @if (activeView === 'preview') {
+  <div class="example-preview">
+    <app-doc-preview [preview]="example.preview" />
+  </div>
+} @else {
+    <div class="example-code">
+      @if (example.variants.length > 1) {
+        <nav class="variant-tabs">
+          @for (variant of example.variants; track variant.id) {
+            <button
+              type="button"
+              [class.active]="activeVariant?.id === variant.id"
+              (click)="selectVariant(variant.id)"
+            >
+              {{ variant.label }}
+            </button>
+          }
+        </nav>
+      }
+
+      @if (activeVariant) {
+        @for (group of activeVariant.codeGroups; track group.id) {
+          <div class="code-group">
+            @if (group.files.length > 1) {
+              <nav class="file-tabs">
+                @for (file of group.files; track file.fileName) {
+                  <button
+                    type="button"
+                    [class.active]="
+                      selectedFile(
+                        group.id,
+                        group.defaultFile || group.files[0].fileName
+                      ) === file.fileName
+                    "
+                    (click)="selectFile(group.id, file.fileName)"
+                  >
+                    {{ file.fileName }}
+                  </button>
+                }
+              </nav>
+            }
+
+            @for (file of group.files; track file.fileName) {
+              @if (
+                selectedFile(
+                  group.id,
+                  group.defaultFile || group.files[0].fileName
+                ) === file.fileName
+              ) {
+                <div class="code-toolbar">
+                  <span class="code-filename">
+                    {{ file.fileName }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="copy-button"
+                    [class.copied]="copiedFileName === file.fileName"
+                    (click)="copyCode(file.code, file.fileName)"
+                  >
+                    @if (copiedFileName === file.fileName) {
+                      <span>✓ Copied</span>
+                    } @else {
+                      <span>Copy code</span>
+                    }
+                  </button>
+                </div>
+
+                <pre><code>{{ file.code }}</code></pre>
+              }
+            }
+          </div>
+        }
+      }
+    </div>
+  }
+</article>

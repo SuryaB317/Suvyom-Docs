@@ -1,0 +1,89 @@
+<main class="component-doc-page">
+  @if (loading) {
+    <div class="doc-state">Loading documentation...</div>
+  } @else if (notFound || !docPage) {
+    <div class="doc-state">
+      <a routerLink="/components">← Back to components</a>
+      <h1>Documentation coming soon</h1>
+      <p>This component's documentation is not available yet.</p>
+    </div>
+  } @else {
+    <header class="doc-header">
+      <div class="doc-breadcrumb">
+        <a routerLink="/">Home</a>
+        <span>/</span>
+        <a routerLink="/components">Components</a>
+        <span>/</span>
+        <span>{{ component?.name }}</span>
+      </div>
+
+      <div class="doc-category">{{ component?.category }}</div>
+      <h1>{{ docPage.title }}</h1>
+      <p>{{ docPage.description }}</p>
+    </header>
+
+    @for (section of docPage.sections; track section.id) {
+      <section class="doc-section" [id]="section.id">
+        <h2>{{ section.title }}</h2>
+
+        @if (section.description) {
+          <p class="section-description">{{ section.description }}</p>
+        }
+
+      @if (section.type === 'content' || section.type === 'accessibility') {
+  <div
+    class="section-content"
+    [innerHTML]="section.content | markdown"
+  ></div>
+}
+        @if (section.type === 'examples' && section.examples) {
+          @for (example of section.examples; track example.id) {
+            <app-doc-example [example]="example" />
+          }
+        }
+
+        @if (section.type === 'api' && section.api) {
+          @for (group of section.api; track group.type) {
+            <div class="api-group">
+              <h3>{{ sectionHeading(group.type) }}</h3>
+
+              <div class="api-table-wrapper">
+                <table class="api-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Default</th>
+                      <th>Description</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @for (item of group.items; track item.name) {
+                      <tr>
+                        <td>
+                          <code>{{ item.name }}</code>
+                          @if (item.required) {
+                            <span class="required-mark">Required</span>
+                          }
+                        </td>
+                        <td><code>{{ item.type }}</code></td>
+                        <td>
+                          @if (item.defaultValue !== undefined) {
+                            <code>{{ item.defaultValue }}</code>
+                          } @else {
+                            <span class="muted">—</span>
+                          }
+                        </td>
+                        <td>{{ item.description }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          }
+        }
+      </section>
+    }
+  }
+</main>

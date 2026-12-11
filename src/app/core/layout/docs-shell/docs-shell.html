@@ -1,0 +1,163 @@
+
+<div class="docs-layout">
+
+  @if (mobileNavOpen()) {
+    <button
+      class="docs-backdrop"
+      type="button"
+      aria-label="Close navigation"
+      (click)="closeMobileNav()"
+    ></button>
+  }
+
+  <header class="docs-header">
+    <div class="docs-header__left">
+      <button
+        class="docs-icon-button docs-mobile-menu"
+        type="button"
+        aria-label="Toggle navigation"
+        [attr.aria-expanded]="mobileNavOpen()"
+        (click)="mobileNavOpen.set(!mobileNavOpen())"
+      >
+        <span class="menu-icon"></span>
+      </button>
+
+      <a
+        class="docs-brand"
+        routerLink="/"
+        (click)="closeMobileNav()"
+      >
+        <span class="docs-brand__symbol">S</span>
+        <span class="docs-brand__name">Suvyom</span>
+        <span class="docs-brand__version">UI</span>
+      </a>
+    </div>
+
+    <nav class="docs-header__nav" aria-label="Main navigation">
+      <a
+        routerLink="/"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Home
+      </a>
+
+      <a routerLink="/getting-started" routerLinkActive="active">
+        Documentation
+      </a>
+    </nav>
+
+    <div class="docs-header__actions">
+      <span class="docs-header__label">Angular UI Library</span>
+
+      <button
+        class="docs-icon-button theme-toggle"
+        type="button"
+        [attr.aria-label]="
+          theme() === 'light'
+            ? 'Switch to dark theme'
+            : 'Switch to light theme'
+        "
+        (click)="toggleTheme()"
+      >
+        @if (theme() === 'light') {
+          <span aria-hidden="true">☾</span>
+        } @else {
+          <span aria-hidden="true">☀</span>
+        }
+      </button>
+    </div>
+  </header>
+
+  <div class="docs-body">
+
+    <aside
+      class="docs-sidebar"
+      [class.docs-sidebar--open]="mobileNavOpen()"
+    >
+      <div class="docs-sidebar__inner">
+
+        <div class="docs-sidebar__group docs-sidebar__intro">
+          <span class="docs-sidebar__heading">GETTING STARTED</span>
+
+          <a
+            routerLink="/getting-started"
+            routerLinkActive="active"
+            (click)="closeMobileNav()"
+          >
+            <span>Introduction</span>
+          </a>
+        </div>
+
+        <div class="docs-sidebar__components">
+          <span class="docs-sidebar__heading">COMPONENTS</span>
+
+          @for (category of categories; track category.slug) {
+            <section class="docs-sidebar__category">
+
+              <button
+                class="docs-sidebar__category-toggle"
+                type="button"
+                [class.expanded]="isCategoryExpanded(category.slug)"
+                [attr.aria-expanded]="isCategoryExpanded(category.slug)"
+                [attr.aria-controls]="'category-' + category.slug"
+                (click)="toggleCategory(category.slug)"
+              >
+                <span class="category-name">{{ category.name }}</span>
+
+                <span class="category-count">
+                  {{ category.components.length }}
+                </span>
+
+                <span class="category-chevron" aria-hidden="true"></span>
+              </button>
+
+              @if (isCategoryExpanded(category.slug)) {
+                <div
+                  class="docs-sidebar__category-links"
+                  [id]="'category-' + category.slug"
+                >
+                  @for (
+                    component of category.components;
+                    track component.slug
+                  ) {
+                    <a
+                      [routerLink]="['/components', component.slug]"
+                      routerLinkActive="active"
+                      (click)="closeMobileNav()"
+                    >
+                      {{ component.name }}
+                    </a>
+                  }
+                </div>
+              }
+
+            </section>
+          }
+        </div>
+
+        <div class="docs-sidebar__footer">
+          <span class="docs-sidebar__footer-symbol">S</span>
+
+          <div>
+            <strong>Suvyom UI</strong>
+            <span>Reusable Angular Components</span>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <main class="docs-main">
+      <div class="docs-content">
+        <router-outlet />
+      </div>
+
+      <footer class="docs-footer">
+        <span>Built with Suvyom UI</span>
+        <span>Documentation</span>
+      </footer>
+    </main>
+
+  </div>
+</div>

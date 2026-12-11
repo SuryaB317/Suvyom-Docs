@@ -1,3 +1,152 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'suvyom/styles/index.css';
+
+
+
+/* =========================================
+   Documentation Markdown Content
+========================================= */
+
+.component-doc-page .section-content {
+  width: 100%;
+  color: var(--color-text-secondary, #a1a1aa);
+  font-size: 0.9375rem;
+  line-height: 1.8;
+
+  h3 {
+    margin: 32px 0 14px;
+    color: var(--color-text-primary, #f4f4f5);
+    font-size: 1.2rem;
+    font-weight: 650;
+    line-height: 1.4;
+  }
+
+  h4 {
+    margin: 24px 0 12px;
+    color: var(--color-text-primary, #f4f4f5);
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 12px 0 18px;
+  }
+
+  strong {
+    color: var(--color-text-primary, #f4f4f5);
+    font-weight: 650;
+  }
+
+  ul,
+  ol {
+    margin: 14px 0 22px;
+    padding-left: 26px;
+  }
+
+  li {
+    padding-left: 5px;
+    margin: 9px 0;
+  }
+
+  li::marker {
+    color: var(--color-primary-400, #818cf8);
+  }
+
+  a {
+    color: var(--color-primary-400, #818cf8);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* Inline code */
+
+  :not(pre) > code {
+    padding: 3px 7px;
+    border: 1px solid var(--color-border, #303044);
+    border-radius: 5px;
+    background: var(--color-surface-secondary, #1c1c2b);
+    color: var(--color-primary-300, #a5b4fc);
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 0.86em;
+  }
+
+  /* Code blocks */
+
+  pre {
+    overflow-x: auto;
+    margin: 20px 0 28px;
+    padding: 20px 22px;
+    border: 1px solid var(--color-border, #303044);
+    border-radius: 10px;
+    background: var(--color-surface-secondary, #191927);
+    line-height: 1.7;
+    tab-size: 2;
+
+    code {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--color-text-primary, #e4e4e7);
+      font-family: 'Consolas', 'Monaco', monospace;
+      font-size: 0.875rem;
+      white-space: pre;
+    }
+  }
+
+  /* Tables */
+
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 28px;
+    border: 1px solid var(--color-border, #303044);
+    border-radius: 10px;
+    border-spacing: 0;
+    border-collapse: separate;
+    background: var(--color-surface, #151522);
+    font-size: 0.875rem;
+  }
+
+  thead {
+    background: var(--color-surface-secondary, #202033);
+  }
+
+  th,
+  td {
+    min-width: 140px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--color-border, #303044);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--color-text-primary, #f4f4f5);
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  td {
+    color: var(--color-text-secondary, #a1a1aa);
+  }
+
+  tr:last-child td {
+    border-bottom: 0;
+  }
+
+  blockquote {
+    margin: 20px 0;
+    padding: 12px 18px;
+    border-left: 3px solid var(--color-primary-400, #818cf8);
+    border-radius: 0 6px 6px 0;
+    background: var(--color-surface-secondary, #1c1c2b);
+  }
+
+  hr {
+    margin: 28px 0;
+    border: 0;
+    border-top: 1px solid var(--color-border, #303044);
+  }
+}

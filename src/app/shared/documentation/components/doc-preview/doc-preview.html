@@ -1,0 +1,26 @@
+
+@if (preview.type === 'autocomplete') {
+  <div class="autocomplete-preview">
+    <suv-autocomplete
+      [label]="preview.props.label ?? ''"
+      [options]="preview.options"
+      [(ngModel)]="selectedValue"
+      [placeholder]="preview.props.placeholder ?? ''"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [minLength]="preview.props.minLength ?? 1"
+      [invalid]="preview.props.invalid ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [required]="preview.props.required ?? false"
+      [loading]="preview.props.loading ?? false"
+      [showClear]="preview.props.showClear ?? false"
+    />
+
+    @if (preview.showSelectedValue && selectedValue !== null) {
+      <p class="selected-value">
+        {{ preview.selectedValueLabel ?? 'Selected value' }}:
+        <strong>{{ selectedValue }}</strong>
+      </p>
+    }
+  </div>
+}
