@@ -24,3 +24,502 @@
     }
   </div>
 }
+@else if (preview.type === 'cascade-select') {
+  <div class="cascade-select-preview">
+    <suv-cascade-select
+      [label]="preview.props.label ?? ''"
+      [options]="preview.options"
+      [floatLabel]="preview.props.floatLabel ?? 'none'"
+      [(ngModel)]="selectedValue"
+      [placeholder]="preview.props.placeholder ?? 'Select an option'"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [emptyMessage]="preview.props.emptyMessage ?? 'No options available'"
+      [optionLabel]="preview.props.optionLabel ?? 'label'"
+      [optionValue]="preview.props.optionValue ?? 'value'"
+      [optionChildren]="preview.props.optionChildren ?? 'children'"
+      [size]="preview.props.size ?? 'md'"
+      [variant]="preview.props.variant ?? 'outlined'"
+      [disabled]="preview.props.disabled ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [required]="preview.props.required ?? false"
+      [loading]="preview.props.loading ?? false"
+      [showClear]="preview.props.showClear ?? false"
+      [fluid]="preview.props.fluid ?? false"
+      [ariaLabel]="preview.props.ariaLabel ?? ''"
+    />
+
+    @if (preview.showSelectedValue && selectedValue !== null) {
+      <p class="selected-value">
+        {{ preview.selectedValueLabel ?? 'Selected value' }}:
+        <strong>{{ selectedValue }}</strong>
+      </p>
+    }
+  </div>
+}
+ @else if (preview.type === 'checkbox') {
+  <div class="checkbox-preview">
+    <suv-checkbox
+      [label]="preview.props.label ?? ''"
+      [description]="preview.props.description ?? ''"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [size]="preview.props.size ?? 'md'"
+      [variant]="preview.props.variant ?? 'outlined'"
+      [checked]="preview.props.checked ?? false"
+      [indeterminate]="preview.props.indeterminate ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [inputId]="preview.props.inputId ?? 'checkbox-preview'"
+      [name]="preview.props.name ?? ''"
+      [ariaLabel]="preview.props.ariaLabel ?? ''"
+      [ariaLabelledBy]="preview.props.ariaLabelledBy ?? ''"
+      (checkedChange)="checkedValue = $event"
+    />
+
+    @if (preview.showCheckedValue) {
+      <p class="selected-value">
+        {{ preview.checkedValueLabel ?? 'Checked' }}:
+        <strong>{{ checkedValue }}</strong>
+      </p>
+    }
+  </div>
+}
+@else if (preview.type === 'color-picker') {
+  <div class="color-picker-preview">
+    <suv-color-picker
+      [(ngModel)]="selectedValue"
+      [label]="preview.props.label ?? ''"
+      [name]="preview.props.name ?? ''"
+      [size]="preview.props.size ?? 'md'"
+      [format]="preview.props.format ?? 'hex'"
+      [disabled]="preview.props.disabled ?? false"
+      [required]="preview.props.required ?? false"
+      [showTextInput]="preview.props.showTextInput ?? true"
+      [presets]="preview.props.presets ?? []"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [ariaLabel]="preview.props.ariaLabel ?? 'Choose a color'"
+    />
+
+    @if (preview.showSelectedValue) {
+      <p class="selected-value">
+        {{ preview.selectedValueLabel ?? 'Selected color' }}:
+        <strong>{{ selectedValue }}</strong>
+      </p>
+    }
+  </div>
+}
+@else if (preview.type === 'date-picker') {
+  <div class="date-picker-preview">
+    <suv-date-picker
+      [(ngModel)]="selectedValue"
+      [label]="preview.props.label ?? ''"
+      [placeholder]="preview.props.placeholder ?? 'Select date'"
+      [selectionMode]="preview.props.selectionMode ?? 'single'"
+      [size]="preview.props.size ?? 'md'"
+      [variant]="preview.props.variant ?? 'outlined'"
+      [dateFormat]="preview.props.dateFormat ?? 'dd/MM/yyyy'"
+      [monthDisplayFormat]="preview.props.monthDisplayFormat ?? 'short'"
+      [showTime]="preview.props.showTime ?? false"
+      [timeOnly]="preview.props.timeOnly ?? false"
+      [hourFormat]="preview.props.hourFormat ?? '24'"
+      [showSeconds]="preview.props.showSeconds ?? false"
+      [timeStep]="preview.props.timeStep ?? 1"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [inline]="preview.props.inline ?? false"
+      [readonlyInput]="preview.props.readonlyInput ?? false"
+      [fluid]="preview.props.fluid ?? false"
+      [showIcon]="preview.props.showIcon ?? true"
+      [showClear]="preview.props.showClear ?? true"
+      [showToday]="preview.props.showToday ?? true"
+      [minDate]="preview.props.minDate ?? null"
+      [maxDate]="preview.props.maxDate ?? null"
+      [disabledDates]="preview.props.disabledDates ?? []"
+      [disabledDays]="preview.props.disabledDays ?? []"
+      [firstDayOfWeek]="preview.props.firstDayOfWeek ?? 0"
+      [maxDateCount]="preview.props.maxDateCount ?? null"
+      [locale]="preview.props.locale ?? 'en'"
+    />
+  </div>
+}
+@else if (preview.type === 'file-upload') {
+  <div class="file-upload-preview">
+    <suv-file-upload
+      [(ngModel)]="selectedValue"
+      [label]="preview.props.label ?? 'Upload files'"
+      [accept]="preview.props.accept ?? ''"
+      [multiple]="preview.props.multiple ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [required]="preview.props.required ?? false"
+      [maxFiles]="preview.props.maxFiles ?? 10"
+      [maxFileSize]="preview.props.maxFileSize ?? 10485760"
+      [helperText]="preview.props.helperText ?? 'Choose files or drag them here.'"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [browseLabel]="preview.props.browseLabel ?? 'Browse files'"
+    />
+  </div>
+}
+@else if (preview.type === 'form-field') {
+  <div class="form-field-preview">
+    <suv-form-field
+      [label]="preview.props.label ?? ''"
+      [inputId]="preview.props.inputId ?? ''"
+      [hint]="preview.props.hint ?? ''"
+      [error]="preview.props.error ?? ''"
+      [required]="preview.props.required ?? false"
+      [optional]="preview.props.optional ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [invalid]="preview.props.invalid ?? false"
+    >
+      @if (preview.props.inputId === 'document') {
+        <input
+          [id]="preview.props.inputId"
+          type="file"
+          [disabled]="preview.props.disabled ?? false"
+        />
+      } @else if (preview.props.inputId === 'role') {
+        <select [id]="preview.props.inputId">
+          <option value="">Select a role</option>
+          <option value="developer">Developer</option>
+          <option value="designer">Designer</option>
+          <option value="manager">Manager</option>
+        </select>
+      } @else {
+        <input
+          [id]="preview.props.inputId"
+          type="text"
+          placeholder="Enter value"
+          [disabled]="preview.props.disabled ?? false"
+        />
+      }
+    </suv-form-field>
+  </div>
+}
+@else if (preview.type === 'input') {
+  <div class="input-preview">
+    <suv-input
+      [type]="preview.props.type ?? 'text'"
+      [size]="preview.props.size ?? 'md'"
+      [label]="preview.props.label ?? ''"
+      [floatLabel]="preview.props.floatLabel ?? 'none'"
+      [placeholder]="preview.props.placeholder ?? ''"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [autocomplete]="preview.props.autocomplete ?? 'off'"
+      [name]="preview.props.name ?? ''"
+      [inputId]="preview.props.inputId ?? 'docs-input-preview'"
+      [ngModel]="preview.props.value ?? selectedValue"
+      (ngModelChange)="selectedValue = $event"
+    >
+      @if (preview.props.leadingContent) {
+        <span suvyomInputLeading>{{ preview.props.leadingContent }}</span>
+      }
+      @if (preview.props.trailingContent) {
+        <span suvyomInputTrailing>{{ preview.props.trailingContent }}</span>
+      }
+    </suv-input>
+  </div>
+}
+@else if (preview.type === 'input-number') {
+  <div class="input-number-preview">
+    <suv-input-number
+      [(ngModel)]="selectedValue"
+      [label]="preview.props.label ?? ''"
+      [placeholder]="preview.props.placeholder ?? 'Enter a number'"
+      [size]="preview.props.size ?? 'md'"
+      [mode]="preview.props.mode ?? 'decimal'"
+      [currency]="preview.props.currency ?? 'USD'"
+      [locale]="preview.props.locale ?? 'en-US'"
+      [prefix]="preview.props.prefix ?? ''"
+      [suffix]="preview.props.suffix ?? ''"
+      [min]="preview.props.min ?? null"
+      [max]="preview.props.max ?? null"
+      [step]="preview.props.step ?? 1"
+      [minFractionDigits]="preview.props.minFractionDigits ?? 0"
+      [maxFractionDigits]="preview.props.maxFractionDigits ?? 2"
+      [useGrouping]="preview.props.useGrouping ?? true"
+      [showButtons]="preview.props.showButtons ?? true"
+      [buttonLayout]="preview.props.buttonLayout ?? 'stacked'"
+      [showClear]="preview.props.showClear ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [inputId]="preview.props.inputId ?? 'docs-input-number'"
+      [name]="preview.props.name ?? ''"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [ariaLabel]="preview.props.ariaLabel ?? ''"
+    />
+  </div>
+}
+@else if (preview.type === 'input-otp') {
+  <div class="input-otp-preview">
+    <suv-input-otp
+      [(ngModel)]="selectedValue"
+      [length]="preview.props.length ?? 6"
+      [type]="preview.props.type ?? 'number'"
+      [size]="preview.props.size ?? 'md'"
+      [mask]="preview.props.mask ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [inputId]="preview.props.inputId ?? 'docs-input-otp'"
+      [ariaLabel]="preview.props.ariaLabel ?? 'One-time password'"
+      [autoFocus]="preview.props.autoFocus ?? false"
+      [separatorAfter]="preview.props.separatorAfter ?? 0"
+    />
+  </div>
+}
+@else if (preview.type === 'input-tags') {
+  <div class="input-tags-preview">
+    <suv-input-tags
+      [(ngModel)]="selectedValue"
+      [label]="preview.props.label ?? ''"
+      [placeholder]="preview.props.placeholder ?? 'Add a tag...'"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [size]="preview.props.size ?? 'md'"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [inputId]="preview.props.inputId ?? 'docs-input-tags'"
+      [name]="preview.props.name ?? ''"
+      [ariaLabel]="preview.props.ariaLabel ?? 'Tags'"
+      [maxTags]="preview.props.maxTags ?? null"
+      [minLength]="preview.props.minLength ?? 1"
+      [maxLength]="preview.props.maxLength ?? null"
+      [allowDuplicates]="preview.props.allowDuplicates ?? false"
+      [addOnBlur]="preview.props.addOnBlur ?? false"
+      [separators]="preview.props.separators ?? [',']"
+      [trimWhitespace]="preview.props.trimWhitespace ?? true"
+    />
+  </div>
+}
+@else if (preview.type === 'multi-select') {
+  <div class="multi-select-preview">
+    <suv-multi-select
+      [options]="preview.props.options ?? []"
+      [label]="preview.props.label ?? ''"
+      [placeholder]="preview.props.placeholder ?? 'Select options'"
+      [size]="preview.props.size ?? 'md'"
+      [disabled]="preview.props.disabled ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [loading]="preview.props.loading ?? false"
+      [filter]="preview.props.filter ?? true"
+      [showSelectAll]="preview.props.showSelectAll ?? true"
+      [showClear]="preview.props.showClear ?? true"
+      [display]="preview.props.display ?? 'chip'"
+      [maxSelectedLabels]="preview.props.maxSelectedLabels ?? 3"
+      [selectionLimit]="preview.props.selectionLimit ?? null"
+      [inputId]="preview.props.inputId ?? 'docs-multi-select'"
+      [name]="preview.props.name ?? ''"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [emptyMessage]="preview.props.emptyMessage ?? 'No options found'"
+      [ariaLabel]="preview.props.ariaLabel ?? ''"
+      [(ngModel)]="selectedValue"
+    />
+  </div>
+}
+@else if (preview.type === 'password') {
+  <div class="password-preview">
+    <suv-password
+      [label]="preview.props.label ?? ''"
+      [placeholder]="preview.props.placeholder ?? 'Enter password'"
+      [size]="preview.props.size ?? 'md'"
+      [inputId]="preview.props.inputId ?? 'docs-password'"
+      [name]="preview.props.name ?? ''"
+      [autocomplete]="preview.props.autocomplete ?? 'new-password'"
+      [disabled]="preview.props.disabled ?? false"
+      [readonly]="preview.props.readonly ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [showToggle]="preview.props.showToggle ?? true"
+      [showStrength]="preview.props.showStrength ?? false"
+      [showRequirements]="preview.props.showRequirements ?? false"
+      [minLength]="preview.props.minLength ?? 8"
+      [requireUppercase]="preview.props.requireUppercase ?? true"
+      [requireLowercase]="preview.props.requireLowercase ?? true"
+      [requireNumber]="preview.props.requireNumber ?? true"
+      [requireSpecial]="preview.props.requireSpecial ?? false"
+      [strengthLabel]="preview.props.strengthLabel ?? 'Password strength'"
+      [ariaLabel]="preview.props.ariaLabel ?? ''"
+      [(ngModel)]="selectedValue"
+    />
+  </div>
+}
+@else if (preview.type === 'radio') {
+  <div class="radio-preview">
+    <suv-radio
+      [id]="preview.props.id ?? 'docs-radio-' + exampleId"
+      [name]="preview.props.name ?? 'docs-radio-' + exampleId"
+      [value]="preview.props.value ?? 'option'"
+      [label]="preview.props.label ?? 'Radio option'"
+      [description]="preview.props.description ?? ''"
+      [checked]="getRadioValue() === (preview.props.value ?? 'option')"
+      [disabled]="preview.props.disabled ?? false"
+      [required]="preview.props.required ?? false"
+      [size]="preview.props.size ?? 'md'"
+      [variant]="preview.props.variant ?? 'standard'"
+      (selected)="setRadioValue($event)"
+    />
+  </div>
+}
+@else if (preview.type === 'radio-group') {
+  <div class="radio-group-preview">
+    <suv-radio-group
+      [options]="preview.props.options ?? []"
+      [label]="preview.props.label ?? ''"
+      [name]="preview.props.name ?? 'docs-radio-group-' + exampleId"
+      [layout]="preview.props.layout ?? 'vertical'"
+      [variant]="preview.props.variant ?? 'standard'"
+      [size]="preview.props.size ?? 'md'"
+      [disabled]="preview.props.disabled ?? false"
+      [required]="preview.props.required ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [ngModel]="getRadioValue()"
+      (ngModelChange)="setRadioValue($event)"
+    />
+  </div>
+}
+@else if (preview.type === 'rating') {
+  <div class="rating-preview">
+    <suv-rating
+      [max]="preview.props.max ?? 5"
+      [allowHalf]="preview.props.allowHalf ?? false"
+      [allowClear]="preview.props.allowClear ?? true"
+      [readonly]="preview.props.readonly ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [size]="preview.props.size ?? 'md'"
+      [label]="preview.props.label ?? ''"
+      [showValue]="preview.props.showValue ?? false"
+      [cancelLabel]="preview.props.cancelLabel ?? 'Clear rating'"
+      [icon]="preview.props.icon ?? 'star'"
+      [inputId]="preview.props.inputId ?? 'docs-rating'"
+      [ariaLabel]="preview.props.ariaLabel ?? 'Rating'"
+      [ngModel]="preview.props.value ?? selectedValue"
+      (ngModelChange)="selectedValue = $event"
+    />
+  </div>
+}
+@else if (preview.type === 'select') {
+  <div class="select-preview">
+    <suv-select
+      [options]="preview.props.options"
+      [label]="preview.props.label ?? ''"
+      [placeholder]="preview.props.placeholder ?? 'Select an option'"
+      [helperText]="preview.props.helperText ?? ''"
+      [errorMessage]="preview.props.errorMessage ?? ''"
+      [emptyMessage]="preview.props.emptyMessage ?? 'No results found'"
+      [searchPlaceholder]="preview.props.searchPlaceholder ?? 'Search options...'"
+      [inputId]="preview.props.inputId ?? 'docs-select'"
+      [name]="preview.props.name ?? 'docs-select'"
+      [multiple]="preview.props.multiple ?? false"
+      [searchable]="preview.props.searchable ?? false"
+      [clearable]="preview.props.clearable ?? false"
+      [required]="preview.props.required ?? false"
+      [disabled]="preview.props.disabled ?? false"
+      [invalid]="preview.props.invalid ?? false"
+      [loading]="preview.props.loading ?? false"
+      [closeOnSelect]="preview.props.closeOnSelect ?? true"
+      [size]="preview.props.size ?? 'md'"
+      [variant]="preview.props.variant ?? 'outlined'"
+      [ngModel]="preview.props.value ?? selectedValue"
+      (ngModelChange)="selectedValue = $event"
+    />
+  </div>
+}
+@else if (preview.type === 'slider') {
+  <div class="slider-preview">
+    <suv-slider
+      [min]="preview.props?.min ?? 0"
+      [max]="preview.props?.max ?? 100"
+      [step]="preview.props?.step ?? 1"
+      [range]="preview.props?.range ?? false"
+      [orientation]="preview.props?.orientation ?? 'horizontal'"
+      [disabled]="preview.props?.disabled ?? false"
+      [readonly]="preview.props?.readonly ?? false"
+      [showValue]="preview.props?.showValue ?? true"
+      [showTooltip]="preview.props?.showTooltip ?? false"
+      [showMarks]="preview.props?.showMarks ?? false"
+      [marks]="preview.props?.marks ?? []"
+      [label]="preview.props?.label ?? ''"
+      [size]="preview.props?.size ?? 'md'"
+      [inputId]="preview.props?.inputId ?? 'slider-preview'"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+    />
+  </div>
+}
+@else if (preview.type === 'textarea') {
+  <div class="textarea-preview">
+    <suv-textarea
+      [(ngModel)]="selectedValue"
+      [label]="preview.props?.label ?? ''"
+      [placeholder]="preview.props?.placeholder ?? 'Enter your text...'"
+      [helperText]="preview.props?.helperText ?? ''"
+      [errorMessage]="preview.props?.errorMessage ?? ''"
+      [size]="preview.props?.size ?? 'md'"
+      [variant]="preview.props?.variant ?? 'outlined'"
+      [floatLabel]="preview.props?.floatLabel ?? 'none'"
+      [disabled]="preview.props?.disabled ?? false"
+      [readonly]="preview.props?.readonly ?? false"
+      [required]="preview.props?.required ?? false"
+      [invalid]="preview.props?.invalid ?? false"
+      [autoResize]="preview.props?.autoResize ?? false"
+      [rows]="preview.props?.rows ?? 3"
+      [minRows]="preview.props?.minRows ?? 3"
+      [maxRows]="preview.props?.maxRows ?? 8"
+      [resize]="preview.props?.resize ?? 'vertical'"
+      [maxlength]="preview.props?.maxlength ?? null"
+      [minlength]="preview.props?.minlength ?? null"
+      [showCount]="preview.props?.showCount ?? false"
+      [clearable]="preview.props?.clearable ?? false"
+      [name]="preview.props?.name ?? ''"
+      [inputId]="preview.props?.inputId ?? 'textarea-preview'"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+      [autocomplete]="preview.props?.autocomplete ?? 'off'"
+      [spellcheck]="preview.props?.spellcheck ?? true"
+    />
+  </div>
+}
+
+@else if (preview.type === 'toggle-switch') {
+  <div class="toggle-switch-preview">
+    <suv-toggle-switch
+   [checked]="$any(selectedValue) ?? preview.props?.checked ?? false"
+      (changed)="selectedValue = $event"
+      [size]="preview.props?.size ?? 'md'"
+      [label]="preview.props?.label ?? ''"
+      [description]="preview.props?.description ?? ''"
+      [onLabel]="preview.props?.onLabel ?? 'On'"
+      [offLabel]="preview.props?.offLabel ?? 'Off'"
+      [disabled]="preview.props?.disabled ?? false"
+      [readonly]="preview.props?.readonly ?? false"
+      [required]="preview.props?.required ?? false"
+      [invalid]="preview.props?.invalid ?? false"
+      [inputId]="preview.props?.inputId ?? 'toggle-switch-preview'"
+      [name]="preview.props?.name ?? ''"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+    />
+  </div>
+}

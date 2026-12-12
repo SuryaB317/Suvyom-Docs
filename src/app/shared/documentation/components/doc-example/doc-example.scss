@@ -14,8 +14,30 @@
   border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-surface);
+  color: var(--color-text-primary, #f4f4f5);
+
+  &.has-cascade-select {
+    overflow: visible;
+    position: relative;
+  }
+}
+.doc-example.has-cascade-select {
+  .example-preview {
+    justify-content: center;
+    overflow: visible;
+  }
+}
+.doc-example.has-select {
+  overflow: visible;
+  position: relative;
 }
 
+.doc-example.has-select {
+  .example-preview {
+    justify-content: center;
+    overflow: visible;
+  }
+}
 .example-header {
   display: flex;
   align-items: flex-start;
@@ -31,12 +53,13 @@
   h3 {
     margin: 0;
     font-size: 1rem;
+    color: var(--color-text-primary, #f4f4f5);
     font-weight: 600;
   }
 
   p {
     margin: 7px 0 0;
-    color: var(--color-text-secondary);
+    color: var(--color-text-secondary, #a1a1aa);
     font-size: 0.875rem;
     line-height: 1.6;
   }
@@ -167,5 +190,52 @@
 
   .example-preview {
     padding: 20px 14px;
+  }
+}
+.doc-example.has-date-picker {
+  overflow: visible;
+  position: relative;
+}
+.doc-example.has-file-upload {
+  overflow: visible;
+  position: relative;
+}
+.example-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.doc-example.has-select {
+  overflow: visible;
+  position: relative;
+  z-index: 10;
+
+  .example-preview {
+    position: relative;
+    overflow: visible;
+    z-index: 10;
+  }
+}
+.copy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--text-primary);
+  }
+
+  &.copied {
+    color: var(--success-500);
   }
 }

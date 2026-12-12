@@ -20,10 +20,18 @@ import { DocPreviewComponent } from '../doc-preview/doc-preview';
 export class DocExampleComponent {
   @Input({ required: true }) example!: DocExample;
 
+  @Input() codeOnly = false;
+
   activeView: 'preview' | 'code' = 'preview';
   selectedVariantId?: string;
   selectedFiles: Record<string, string> = {};
   copiedFileName = '';
+
+  ngOnInit(): void {
+    if (this.codeOnly) {
+      this.activeView = 'code';
+    }
+  }
 
   get activeVariant(): DocCodeVariant | undefined {
     const variants = this.example?.variants ?? [];

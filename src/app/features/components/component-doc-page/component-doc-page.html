@@ -1,3 +1,4 @@
+
 <main class="component-doc-page">
   @if (loading) {
     <div class="doc-state">Loading documentation...</div>
@@ -27,21 +28,37 @@
         <h2>{{ section.title }}</h2>
 
         @if (section.description) {
-          <p class="section-description">{{ section.description }}</p>
+          <p class="section-description">
+            {{ section.description }}
+          </p>
         }
 
-      @if (section.type === 'content' || section.type === 'accessibility') {
+        <!-- Usage section -->
+        @if (section.type === 'usage') {
   <div
-    class="section-content"
+    class="section-content usage-content"
     [innerHTML]="section.content | markdown"
   ></div>
 }
+        <!-- Content and accessibility sections -->
+        @if (
+          section.type === 'content' ||
+          section.type === 'accessibility'
+        ) {
+          <div
+            class="section-content"
+            [innerHTML]="section.content | markdown"
+          ></div>
+        }
+
+        <!-- Examples section -->
         @if (section.type === 'examples' && section.examples) {
           @for (example of section.examples; track example.id) {
             <app-doc-example [example]="example" />
           }
         }
 
+        <!-- API reference section -->
         @if (section.type === 'api' && section.api) {
           @for (group of section.api; track group.type) {
             <div class="api-group">
@@ -57,16 +74,24 @@
                       <th>Description</th>
                     </tr>
                   </thead>
+
                   <tbody>
                     @for (item of group.items; track item.name) {
                       <tr>
                         <td>
                           <code>{{ item.name }}</code>
+
                           @if (item.required) {
-                            <span class="required-mark">Required</span>
+                            <span class="required-mark">
+                              Required
+                            </span>
                           }
                         </td>
-                        <td><code>{{ item.type }}</code></td>
+
+                        <td>
+                          <code>{{ item.type }}</code>
+                        </td>
+
                         <td>
                           @if (item.defaultValue !== undefined) {
                             <code>{{ item.defaultValue }}</code>
@@ -74,6 +99,7 @@
                             <span class="muted">—</span>
                           }
                         </td>
+
                         <td>{{ item.description }}</td>
                       </tr>
                     }

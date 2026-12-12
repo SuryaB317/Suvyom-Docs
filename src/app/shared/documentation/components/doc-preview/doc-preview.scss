@@ -1,24 +1,17 @@
+
 :host {
   display: block;
-  min-width: 0;
-}
-
-.doc-preview {
   width: 100%;
   min-width: 0;
-  padding: 1.5rem;
-  overflow: hidden;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 0.75rem;
-}
-
-.doc-preview__content {
-  width: 100%;
-  min-width: 0;
+  overflow: visible;
 }
 
 .autocomplete-preview {
+  width: 100%;
+  max-width: 420px;
+}
+
+.cascade-select-preview {
   width: 100%;
   max-width: 420px;
 }
@@ -27,4 +20,228 @@
   margin: 16px 0 0;
   font-size: 0.875rem;
   color: var(--color-text-secondary, #64687b);
+}
+
+.checkbox-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.color-picker-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 420px;
+}
+
+.date-picker-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.date-picker-preview suv-date-picker {
+  width: min(100%, 340px);
+}
+
+.file-upload-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.file-upload-preview suv-file-upload {
+  display: block;
+  width: min(100%, 520px);
+}
+
+.form-field-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.form-field-preview suv-form-field {
+  display: block;
+  width: min(100%, 420px);
+}
+
+.input-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.input-preview suv-input {
+  display: block;
+  width: min(100%, 420px);
+}
+
+.input-number-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.input-number-preview suv-input-number {
+  display: block;
+  width: min(100%, 420px);
+}
+
+.input-otp-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.input-otp-preview suv-input-otp {
+  display: block;
+  max-width: 100%;
+}
+
+.input-tags-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.input-tags-preview suv-input-tags {
+  display: block;
+  width: min(100%, 520px);
+}
+
+:host ::ng-deep .multi-select-preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 100%;
+  box-sizing: border-box;
+}
+
+:host ::ng-deep .multi-select-preview suv-multi-select {
+  display: block;
+  width: 520px;
+  max-width: 100%;
+  flex: 0 0 520px;
+  box-sizing: border-box;
+}
+
+.password-preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.password-preview suv-password {
+  display: block;
+  width: min(100%, 420px);
+}
+
+.radio-preview {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.radio-group-preview {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.radio-group-preview suv-radio-group {
+  display: block;
+  width: min(100%, 520px);
+}
+
+.rating-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 3rem;
+}
+
+/* Select preview */
+.select-preview {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 12px 0;
+  overflow: visible;
+
+  suv-select {
+    display: block;
+    width: min(100%, 520px);
+    max-width: 520px;
+  }
+}
+.slider-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  padding: 16px 0;
+
+  suv-slider {
+    display: block;
+    width: min(100%, 520px);
+  }
+}
+.textarea-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+
+  suv-textarea {
+    width: 100%;
+    max-width: 520px;
+  }
+}
+
+.toggle-switch-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 64px;
+
+  // Map documentation theme tokens to component theme tokens.
+  --suvyom-text-primary: var(--color-text-primary, #f4f4f5);
+  --suvyom-text-secondary: var(--color-text-secondary, #a1a1aa);
 }

@@ -1,35 +1,46 @@
 
-<article class="doc-example">
-  <header class="example-header">
-    <div class="example-heading">
-      <h3>{{ example.title }}</h3>
-      <p>{{ example.description }}</p>
+<article
+  class="doc-example"
+  [class.code-only]="codeOnly"
+  [class.has-select]="example.preview?.type === 'select'"
+  [class.has-cascade-select]="example.preview?.type === 'cascade-select'"
+  [class.has-date-picker]="example.preview?.type === 'date-picker'"
+  [class.has-file-upload]="example.preview?.type === 'file-upload'"
+>
+  @if (!codeOnly) {
+    <header class="example-header">
+      <div class="example-heading">
+        <h3>{{ example.title }}</h3>
+        <p>{{ example.description }}</p>
+      </div>
+
+      <div class="view-switch">
+        <button
+          type="button"
+          [class.active]="activeView === 'preview'"
+          (click)="activeView = 'preview'"
+        >
+          Preview
+        </button>
+
+        <button
+          type="button"
+          [class.active]="activeView === 'code'"
+          (click)="activeView = 'code'"
+        >
+          Code
+        </button>
+      </div>
+    </header>
+  }
+
+  @if (!codeOnly && activeView === 'preview') {
+    <div class="example-preview">
+      @if (example.preview) {
+      <app-doc-preview [preview]="example.preview" />
+      }
     </div>
-
-    <div class="view-switch">
-      <button
-        type="button"
-        [class.active]="activeView === 'preview'"
-        (click)="activeView = 'preview'"
-      >
-        Preview
-      </button>
-
-      <button
-        type="button"
-        [class.active]="activeView === 'code'"
-        (click)="activeView = 'code'"
-      >
-        Code
-      </button>
-    </div>
-  </header>
-
- @if (activeView === 'preview') {
-  <div class="example-preview">
-    <app-doc-preview [preview]="example.preview" />
-  </div>
-} @else {
+  } @else {
     <div class="example-code">
       @if (example.variants.length > 1) {
         <nav class="variant-tabs">

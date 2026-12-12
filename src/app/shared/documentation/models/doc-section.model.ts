@@ -2,6 +2,7 @@ import { DocApiSection } from './doc-api.model';
 import { DocExample } from './doc-example.model';
 
 export type DocSectionType =
+ | 'usage'
   | 'content'
   | 'examples'
   | 'api'
