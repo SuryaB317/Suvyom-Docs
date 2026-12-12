@@ -502,7 +502,6 @@
     />
   </div>
 }
-
 @else if (preview.type === 'toggle-switch') {
   <div class="toggle-switch-preview">
     <suv-toggle-switch
@@ -520,6 +519,279 @@
       [inputId]="preview.props?.inputId ?? 'toggle-switch-preview'"
       [name]="preview.props?.name ?? ''"
       [ariaLabel]="preview.props?.ariaLabel ?? ''"
+    />
+  </div>
+}
+@else if (preview.type === 'data-view') {
+  <div class="data-view-preview">
+    <suv-data-view
+      [value]="preview.props?.value ?? []"
+      [layout]="preview.props?.layout ?? 'list'"
+      [showLayoutSwitcher]="preview.props?.showLayoutSwitcher ?? true"
+      [gridColumns]="preview.props?.gridColumns ?? 'auto'"
+      [minItemWidth]="preview.props?.minItemWidth ?? '16rem'"
+      [loading]="preview.props?.loading ?? false"
+      [emptyMessage]="preview.props?.emptyMessage ?? 'No records found'"
+      [paginator]="preview.props?.paginator ?? false"
+      [lazy]="preview.props?.lazy ?? false"
+      [first]="preview.props?.first ?? 0"
+      [rows]="preview.props?.rows ?? 10"
+      [totalRecords]="preview.props?.totalRecords"
+      [rowsPerPageOptions]="preview.props?.rowsPerPageOptions ?? [5, 10, 20]"
+      [paginatorPosition]="preview.props?.paginatorPosition ?? 'bottom'"
+      [showCurrentPageReport]="preview.props?.showCurrentPageReport ?? true"
+      [sortOptions]="preview.props?.sortOptions ?? []"
+    >
+      @if (preview.props?.customTemplates ?? true) {
+        <ng-template suvDataViewHeader>
+          <div class="data-view-preview__header">
+            <strong>Data view items</strong>
+          </div>
+        </ng-template>
+
+        <ng-template suvDataViewItem let-item let-index="index">
+          <div class="data-view-preview__item">
+            <div class="data-view-preview__item-heading">
+              <strong>{{ item.name ?? item.title ?? 'Untitled' }}</strong>
+              @if (item.price !== undefined) {
+                <span>{{ item.price }}</span>
+              }
+            </div>
+
+            @if (item.description) {
+              <p>{{ item.description }}</p>
+            }
+
+            @if (item.category) {
+              <span class="data-view-preview__category">
+                {{ item.category }}
+              </span>
+            }
+          </div>
+        </ng-template>
+
+        <ng-template suvDataViewEmpty>
+          <p>{{ preview.props?.emptyMessage ?? 'No records found' }}</p>
+        </ng-template>
+
+        <ng-template suvDataViewFooter>
+          <div class="data-view-preview__footer">
+            End of data view
+          </div>
+        </ng-template>
+      }
+    </suv-data-view>
+  </div>
+}
+@else if (preview.type === 'order-list') {
+  <div class="order-list-preview">
+    <suv-order-list
+      [value]="preview.props?.value ?? orderListValue"
+      (valueChange)="orderListValue = $event"
+      [(selection)]="orderListSelection"
+      [header]="preview.props?.header ?? ''"
+      [disabled]="preview.props?.disabled ?? false"
+      [dragDrop]="preview.props?.dragDrop ?? false"
+      [selectionMode]="preview.props?.selectionMode ?? 'single'"
+      [controlsPosition]="preview.props?.controlsPosition ?? 'left'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Order list'"
+    >
+      @if (preview.props?.customTemplate) {
+        <ng-template
+          #itemTemplate
+          let-item
+          let-index="index"
+          let-selected="selected"
+        >
+          <div class="order-list-preview__custom-item">
+            <strong>
+              {{ index + 1 }}. {{ item.name }}
+            </strong>
+            <span>{{ item.status }}</span>
+          </div>
+        </ng-template>
+      }
+    </suv-order-list>
+  </div>
+}
+@else if (preview.type === 'organization-chart') {
+  <div class="organization-chart-preview">
+    <suv-organization-chart
+      [value]="preview.props?.value ?? []"
+      [layout]="preview.props?.layout ?? 'vertical'"
+      [selectionMode]="preview.props?.selectionMode ?? 'single'"
+      [(selection)]="organizationChartSelection"
+      [disabled]="preview.props?.disabled ?? false"
+      [collapsible]="preview.props?.collapsible ?? true"
+      [connector]="preview.props?.connector ?? true"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Organization chart'"
+    >
+      @if (preview.props?.customTemplate) {
+        <ng-template
+          #nodeContent
+          let-node
+          let-index="index"
+          let-selected="selected"
+          let-expanded="expanded"
+        >
+          <div class="organization-chart-preview__custom-node">
+            <strong>{{ node.label }}</strong>
+            <span>{{ $any(node.data)?.role }}</span>
+          </div>
+        </ng-template>
+      }
+    </suv-organization-chart>
+  </div>
+}
+@else if (preview.type === 'paginator') {
+  <div class="paginator-preview">
+    <suv-paginator
+      [totalRecords]="preview.props?.totalRecords ?? 100"
+      [first]="preview.props?.first ?? paginatorFirst"
+      (firstChange)="paginatorFirst = $event"
+      [rows]="preview.props?.rows ?? paginatorRows"
+      (rowsChange)="paginatorRows = $event"
+      [rowsPerPageOptions]="preview.props?.rowsPerPageOptions ?? [5, 10, 20, 50]"
+      [pageLinkCount]="preview.props?.pageLinkCount ?? 4"
+      [showPageLinks]="preview.props?.showPageLinks ?? true"
+      [showFirstLastIcon]="preview.props?.showFirstLastIcon ?? true"
+      [showRowsPerPage]="preview.props?.showRowsPerPage ?? true"
+      [showCurrentPageReport]="preview.props?.showCurrentPageReport ?? true"
+      [disabled]="preview.props?.disabled ?? false"
+      [currentPageReportTemplate]="preview.props?.currentPageReportTemplate ?? 'Showing {first} to {last} of {totalRecords} entries'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Pagination'"
+    />
+  </div>
+}
+
+@else if (preview.type === 'pick-list') {
+  <div class="pick-list-preview">
+    <suv-pick-list
+      [source]="preview.props?.source ?? pickListSource"
+      (sourceChange)="pickListSource = $event"
+      [target]="preview.props?.target ?? pickListTarget"
+      (targetChange)="pickListTarget = $event"
+      [sourceHeader]="preview.props?.sourceHeader ?? 'Available'"
+      [targetHeader]="preview.props?.targetHeader ?? 'Selected'"
+      [disabled]="preview.props?.disabled ?? false"
+      [responsive]="preview.props?.responsive ?? true"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Pick list'"
+      [filter]="preview.props?.filter ?? false"
+      [filterPlaceholder]="preview.props?.filterPlaceholder ?? 'Search items...'"
+      [filterBy]="preview.props?.filterBy ?? 'label'"
+      [sourceEmptyMessage]="preview.props?.sourceEmptyMessage ?? 'No available items'"
+      [targetEmptyMessage]="preview.props?.targetEmptyMessage ?? 'No selected items'"
+      [showMoveControls]="preview.props?.showMoveControls ?? true"
+      [showReorderControls]="preview.props?.showReorderControls ?? true"
+    >
+      @if (preview.props?.customTemplate) {
+        <ng-template
+          #itemTemplate
+          let-item
+          let-index="index"
+          let-selected="selected"
+          let-list="list"
+        >
+          <div class="pick-list-preview__custom-item">
+            <strong>{{ $any(item).name ?? item }}</strong>
+            <span>{{ list }} · {{ index + 1 }}</span>
+            @if (selected) {
+              <span>Selected</span>
+            }
+          </div>
+        </ng-template>
+      }
+    </suv-pick-list>
+  </div>
+}
+@else if (preview.type === 'table') {
+  <div class="table-preview">
+    <suv-table
+      [value]="preview.props?.value ?? []"
+      [columns]="preview.props?.columns ?? []"
+      [disabled]="preview.props?.disabled ?? false"
+      [loading]="preview.props?.loading ?? false"
+      [stripedRows]="preview.props?.stripedRows ?? false"
+      [showGridlines]="preview.props?.showGridlines ?? true"
+      [responsive]="preview.props?.responsive ?? true"
+      [emptyMessage]="preview.props?.emptyMessage ?? 'No records found'"
+      [loadingMessage]="preview.props?.loadingMessage ?? 'Loading...'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Data table'"
+      [sortable]="preview.props?.sortable ?? true"
+      [filterable]="preview.props?.filterable ?? false"
+      [globalFilterFields]="preview.props?.globalFilterFields ?? []"
+      [paginator]="preview.props?.paginator ?? false"
+      [first]="tableFirst"
+      (firstChange)="tableFirst = $event"
+      [rows]="preview.props?.rows ?? tableRows"
+      (rowsChange)="tableRows = $event"
+      [rowsPerPageOptions]="preview.props?.rowsPerPageOptions ?? [5, 10, 20, 50]"
+      [selectionMode]="preview.props?.selectionMode ?? 'none'"
+      [(selection)]="tableSelection"
+      [dataKey]="preview.props?.dataKey"
+    />
+  </div>
+}
+@else if (preview.type === 'tree') {
+  <div class="tree-preview">
+    <suv-tree
+      [value]="preview.props?.value ?? []"
+      [disabled]="preview.props?.disabled ?? false"
+      [loading]="preview.props?.loading ?? false"
+      [selectionMode]="preview.props?.selectionMode ?? 'single'"
+      [selection]="getTreeSelection()"
+      (selectionChange)="setTreeSelection($event)"
+      [expandedKeys]="getTreeExpandedKeys()"
+      (expandedKeysChange)="setTreeExpandedKeys($event)"
+      [filterable]="preview.props?.filterable ?? false"
+      [filterPlaceholder]="preview.props?.filterPlaceholder ?? 'Search...'"
+      [filterValue]="getTreeFilterValue()"
+      (filterValueChange)="setTreeFilterValue($event)"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Tree'"
+      [emptyMessage]="preview.props?.emptyMessage ?? 'No records found'"
+      [loadingMessage]="preview.props?.loadingMessage ?? 'Loading...'"
+      [showNodeIcons]="preview.props?.showNodeIcons ?? true"
+    >
+      @if (preview.props?.customTemplate) {
+        <ng-template #nodeTemplate let-node>
+          <div class="tree-preview__custom-node">
+            <span>{{ node.label }}</span>
+
+            @if (node.data?.count !== undefined) {
+              <span class="tree-preview__count">
+                {{ node.data.count }} members
+              </span>
+            }
+          </div>
+        </ng-template>
+      }
+    </suv-tree>
+  </div>
+}
+@else if (preview.type === 'tree-table') {
+  <div class="tree-table-preview">
+    <suv-tree-table
+      [value]="preview.props?.value ?? []"
+      [columns]="preview.props?.columns ?? []"
+      [disabled]="preview.props?.disabled ?? false"
+      [loading]="preview.props?.loading ?? false"
+      [stripedRows]="preview.props?.stripedRows ?? false"
+      [showGridlines]="preview.props?.showGridlines ?? true"
+      [showRootToggler]="preview.props?.showRootToggler ?? true"
+      [selectionMode]="preview.props?.selectionMode ?? 'none'"
+      [selection]="getTreeTableSelection()"
+      (selectionChange)="setTreeTableSelection($event)"
+      [expandedKeys]="getTreeTableExpandedKeys()"
+      (expandedKeysChange)="setTreeTableExpandedKeys($event)"
+      [dataKey]="preview.props?.dataKey ?? 'key'"
+      [sortable]="preview.props?.sortable ?? true"
+      [sortField]="getTreeTableSortField()"
+      (sortFieldChange)="setTreeTableSortField($event)"
+      [sortOrder]="getTreeTableSortOrder()"
+      (sortOrderChange)="setTreeTableSortOrder($event)"
+      [emptyMessage]="preview.props?.emptyMessage ?? 'No records found'"
+      [loadingMessage]="preview.props?.loadingMessage ?? 'Loading...'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Tree table'"
     />
   </div>
 }

@@ -77,7 +77,15 @@ export type DocPreviewConfig =
   | RatingPreviewConfig
   | RadioGroupPreviewConfig
   | SliderPreviewConfig
+  | TablePreviewConfig
+  | DataViewPreviewConfig
   | SelectPreviewConfig
+  | OrderListPreviewConfig
+  | OrganizationChartPreviewConfig
+  | PaginatorPreviewConfig
+  | TreeTablePreviewConfig
+  | PickListPreviewConfig
+  | TreePreviewConfig
   | RadioPreviewConfig;
 
 export interface DocExample {
@@ -516,6 +524,213 @@ export interface ToggleSwitchPreviewConfig {
     invalid?: boolean;
     inputId?: string;
     name?: string;
+    ariaLabel?: string;
+  };
+}
+
+export interface DataViewPreviewConfig {
+  type: 'data-view';
+
+  props?: {
+    value?: readonly Record<string, unknown>[];
+    layout?: 'list' | 'grid';
+    showLayoutSwitcher?: boolean;
+    gridColumns?: number | 'auto';
+    minItemWidth?: string;
+
+    loading?: boolean;
+    emptyMessage?: string;
+
+    paginator?: boolean;
+    lazy?: boolean;
+    first?: number;
+    rows?: number;
+    totalRecords?: number;
+    rowsPerPageOptions?: readonly number[];
+    paginatorPosition?: 'top' | 'bottom' | 'both';
+    showCurrentPageReport?: boolean;
+
+    sortOptions?: {
+      label: string;
+      field: string;
+      order?: 1 | -1;
+    }[];
+
+    // Documentation preview setting; not a SuvyomDataView input.
+    customTemplates?: boolean;
+  };
+}
+export interface OrderListPreviewConfig {
+  type: 'order-list';
+  props?: {
+    value?: unknown[];
+    header?: string;
+    disabled?: boolean;
+    dragDrop?: boolean;
+    selectionMode?: 'single' | 'multiple';
+    controlsPosition?: 'left' | 'right';
+    ariaLabel?: string;
+    customTemplate?: boolean;
+  };
+}
+export interface OrganizationChartPreviewConfig {
+  type: 'organization-chart';
+  props?: {
+    value?: Record<string, unknown>[];
+    layout?: 'vertical' | 'horizontal';
+    selectionMode?: 'single' | 'multiple' | 'none';
+    disabled?: boolean;
+    collapsible?: boolean;
+    connector?: boolean;
+    ariaLabel?: string;
+    customTemplate?: boolean;
+  };
+}
+export interface PaginatorPreviewConfig {
+  type: 'paginator';
+  props?: {
+    totalRecords?: number;
+    first?: number;
+    rows?: number;
+    rowsPerPageOptions?: number[];
+    pageLinkCount?: number;
+    showPageLinks?: boolean;
+    showFirstLastIcon?: boolean;
+    showRowsPerPage?: boolean;
+    showCurrentPageReport?: boolean;
+    disabled?: boolean;
+    currentPageReportTemplate?: string;
+    ariaLabel?: string;
+  };
+}
+export interface PickListPreviewConfig {
+  type: 'pick-list';
+  props?: {
+    source?: unknown[];
+    target?: unknown[];
+    sourceHeader?: string;
+    targetHeader?: string;
+    disabled?: boolean;
+    responsive?: boolean;
+    ariaLabel?: string;
+    filter?: boolean;
+    filterPlaceholder?: string;
+    filterBy?: string;
+    sourceEmptyMessage?: string;
+    targetEmptyMessage?: string;
+    showMoveControls?: boolean;
+    showReorderControls?: boolean;
+    customTemplate?: boolean;
+  };
+}
+export interface TablePreviewConfig {
+  type: 'table';
+  props?: {
+    value?: unknown[];
+    columns?: Array<{
+      field: string;
+      header: string;
+      sortable?: boolean;
+      filterable?: boolean;
+      hidden?: boolean;
+      width?: string;
+      minWidth?: string;
+      align?: 'left' | 'center' | 'right';
+    }>;
+    disabled?: boolean;
+    loading?: boolean;
+    stripedRows?: boolean;
+    showGridlines?: boolean;
+    responsive?: boolean;
+    emptyMessage?: string;
+    loadingMessage?: string;
+    ariaLabel?: string;
+    sortable?: boolean;
+    filterable?: boolean;
+    globalFilterFields?: string[];
+    paginator?: boolean;
+    first?: number;
+    rows?: number;
+    rowsPerPageOptions?: number[];
+    selectionMode?: 'single' | 'multiple' | 'none';
+    selection?: unknown[];
+    dataKey?: string;
+  };
+}
+
+export interface TreePreviewNode {
+  key?: string | number;
+  label: string;
+  data?: unknown;
+  icon?: string;
+  children?: TreePreviewNode[];
+  expanded?: boolean;
+  leaf?: boolean;
+  disabled?: boolean;
+  selectable?: boolean;
+}
+
+export interface TreePreviewConfig {
+  type: 'tree';
+  props?: {
+    value?: TreePreviewNode[];
+    disabled?: boolean;
+    loading?: boolean;
+    selectionMode?: 'single' | 'multiple' | 'checkbox' | 'none';
+    selection?: TreePreviewNode[];
+    expandedKeys?: Record<string, boolean>;
+    filterable?: boolean;
+    filterPlaceholder?: string;
+    filterValue?: string;
+    ariaLabel?: string;
+    emptyMessage?: string;
+    loadingMessage?: string;
+    showNodeIcons?: boolean;
+    customTemplate?: boolean;
+  };
+}
+export interface TreeTablePreviewNode {
+  key?: string | number;
+  data: Record<string, unknown>;
+  children?: TreeTablePreviewNode[];
+  expanded?: boolean;
+  selectable?: boolean;
+  disabled?: boolean;
+}
+
+export interface TreeTablePreviewColumn {
+  field: string;
+  header: string;
+  sortable?: boolean;
+  width?: string;
+  minWidth?: string;
+  align?: 'left' | 'center' | 'right';
+}
+
+export interface TreeTablePreviewConfig {
+  type: 'tree-table';
+  props?: {
+    value?: TreeTablePreviewNode[];
+    columns?: TreeTablePreviewColumn[];
+
+    disabled?: boolean;
+    loading?: boolean;
+    stripedRows?: boolean;
+    showGridlines?: boolean;
+    showRootToggler?: boolean;
+
+    selectionMode?: 'single' | 'multiple' | 'none';
+    selection?: TreeTablePreviewNode[];
+
+    expandedKeys?: Record<string, boolean>;
+
+    dataKey?: string;
+    sortable?: boolean;
+    sortField?: string | null;
+    sortOrder?: 1 | -1;
+
+    emptyMessage?: string;
+    loadingMessage?: string;
     ariaLabel?: string;
   };
 }

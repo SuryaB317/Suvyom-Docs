@@ -74,6 +74,38 @@ const DOC_PAGE_LOADERS: Record<string, () => Promise<DocPage>> = {
     import('./component-docs/toggle-switch.doc').then(
       (m) => m.TOGGLE_SWITCH_DOCS,
     ),
+    'data-view': () =>
+  import('./component-docs/data-view.doc').then(
+    (m) => m.DATA_VIEW_DOCS,
+  ),
+  'order-list': () =>
+  import('./component-docs/order-list.doc').then(
+    (m) => m.ORDER_LIST_DOCS,
+  ),
+  'organization-chart': () =>
+  import('./component-docs/organization-chart.doc').then(
+    (m) => m.ORGANIZATION_CHART_DOCS,
+  ),
+  paginator: () =>
+  import('./component-docs/paginator.doc').then(
+    (m) => m.PAGINATOR_DOCS,
+  ),
+  'pick-list': () =>
+  import('./component-docs/pick-list.doc').then(
+    (m) => m.PICK_LIST_DOCS,
+  ),
+  'table': () =>
+  import('./component-docs/table.doc').then(
+    (m) => m.TABLE_DOCS,
+  ),
+  'tree': () =>
+  import('./component-docs/tree.doc').then(
+    (m) => m.TREE_DOCS,
+  ),
+  'tree-table': () =>
+  import('./component-docs/tree-table.doc').then(
+    (m) => m.TREE_TABLE_DOCS,
+  ),
 };
 
 export function loadDocPage(
