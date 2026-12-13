@@ -37,7 +37,7 @@
   @if (!codeOnly && activeView === 'preview') {
     <div class="example-preview">
       @if (example.preview) {
-      <app-doc-preview [preview]="example.preview" />
+      <app-doc-preview [preview]="example.preview"  [exampleId]="example.id" />
       }
     </div>
   } @else {

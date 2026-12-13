@@ -1,5 +1,13 @@
 
 import { DocCodeVariant } from './doc-code.model';
+import type { SuvyomIconName } from 'suvyom';
+import type { SuvyomMenuItem } from 'suvyom';
+import type { SuvyomDockItem } from 'suvyom';
+import type {  SuvyomMegaMenuSection,} from 'suvyom';
+import type { SuvyomSpeedDialItem } from 'suvyom';
+import type {  SuvyomIconSize } from 'suvyom';
+import type { SuvyomToastPosition, SuvyomToastOptions } from 'suvyom';
+
 
 export interface AutocompletePreviewConfig {
   type: 'autocomplete';
@@ -86,7 +94,38 @@ export type DocPreviewConfig =
   | TreeTablePreviewConfig
   | PickListPreviewConfig
   | TreePreviewConfig
-  | RadioPreviewConfig;
+  | BreadcrumbPreviewConfig
+  | CommandMenuPreviewConfig
+  | ContextMenuPreviewConfig
+  | MegaMenuPreviewConfig
+  | MenuPreviewConfig
+  | MenubarPreviewConfig
+  | StepperPreviewConfig
+  | TabsPreviewConfig
+  | DockPreviewConfig
+  | AccordionPreviewConfig
+  | DividerPreviewConfig
+  | FieldsetPreviewConfig
+  | SpeedDialPreviewConfig
+  | PanelPreviewConfig
+  |  CardPreviewConfig
+  | SplitterPreviewConfig
+  | ButtonPreviewConfig
+  | PopoverPreviewConfig
+  | ToggleButtonPreviewConfig
+  | DrawerPreviewConfig
+  | ConfirmDialogPreviewConfig
+  | DialogPreviewConfig
+  | ConfirmPopupPreviewConfig
+  | CarouselPreviewConfig
+  | GalleryPreviewConfig
+  | MessagePreviewConfig
+  | TimelinePreviewConfig
+  | ToastPreviewConfig
+  | IconPreviewConfig
+  | SkeletonPreviewConfig
+  | RadioPreviewConfig
+  | TooltipPreviewConfig;
 
 export interface DocExample {
   id: string;
@@ -97,7 +136,431 @@ export interface DocExample {
   defaultVariant?: string;
 }
 
+export interface ButtonPreviewConfig {
+  type: 'button';
+  props?: {
+    label?: string;
+    variant?:
+      | 'primary'
+      | 'secondary'
+      | 'tertiary'
+      | 'outline'
+      | 'ghost'
+      | 'link'
+      | 'destructive';
+    size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+    type?: 'button' | 'submit' | 'reset';
+    disabled?: boolean;
+    loading?: boolean;
+    fullWidth?: boolean;
+    ariaLabel?: string;
+    loadingText?: string;
+    leadingText?: string;
+    trailingText?: string;
+  };
+}
+export interface DividerPreviewConfig {
+  type: 'divider';
+  props?: {
+    orientation?: 'horizontal' | 'vertical';
+    type?: 'solid' | 'dashed' | 'dotted';
+    align?: 'start' | 'center' | 'end';
+    label?: string;
+    color?: string | null;
+    thickness?: number;
+    gap?: string;
+    spacing?: string;
+    ariaLabel?: string;
+    projectedContent?: string;
+  };
+}
+export interface ConfirmPopupPreviewConfig {
+  type: 'confirm-popup';
+  props?: {
+    message?: string;
+    description?: string;
+    severity?: 'primary' | 'success' | 'warning' | 'danger';
+    placement?: 'top' | 'bottom' | 'left' | 'right' | 'auto';
+    align?: 'start' | 'center' | 'end';
+    confirmLabel?: string;
+    cancelLabel?: string;
+    showIcon?: boolean;
+    showCancel?: boolean;
+    disabled?: boolean;
+    loading?: boolean;
+    closeOnEscape?: boolean;
+    closeOnOutsideClick?: boolean;
+    closeOnConfirm?: boolean;
+    open?: boolean;
+    triggerLabel?: string;
+    content?: string;
+  };
+}
+export interface DialogPreviewConfig {
+  type: 'dialog';
+  props?: {
+    title?: string;
+    subtitle?: string;
+    ariaLabel?: string | null;
+    position?:
+      | 'top-left'
+      | 'top-center'
+      | 'top-right'
+      | 'center-left'
+      | 'center'
+      | 'center-right'
+      | 'bottom-left'
+      | 'bottom-center'
+      | 'bottom-right';
+    width?: string;
+    height?: string | null;
+    minWidth?: string;
+    maxWidth?: string;
+    minHeight?: string | null;
+    maxHeight?: string;
+    modal?: boolean;
+    headless?: boolean;
+    draggable?: boolean;
+    resizable?: boolean;
+    scrollable?: boolean;
+    dismissible?: boolean;
+    closeOnEscape?: boolean;
+    closeOnBackdrop?: boolean;
+    showCloseButton?: boolean;
+    open?: boolean;
+    triggerLabel?: string;
+    content?: string;
+    header?: string;
+    footer?: string;
+    headlessContent?: string;
+  };
+}
+export interface DrawerPreviewConfig {
+  type: 'drawer';
+  props?: {
+    position?: 'left' | 'right' | 'top' | 'bottom';
+    size?: string;
+    title?: string;
+    subtitle?: string;
+    ariaLabel?: string;
+    modal?: boolean;
+    dismissible?: boolean;
+    closeOnEscape?: boolean;
+    closeOnBackdrop?: boolean;
+    showCloseButton?: boolean;
+    open?: boolean;
+    triggerLabel?: string;
+    header?: string;
+    content?: string;
+    footer?: string;
+  };
+}
 
+export interface TimelinePreviewItem {
+  id?: string | number;
+  title?: string;
+  date?: string;
+  content?: string;
+  icon?: SuvyomIconName;
+  color?: string;
+  markerColor?: string;
+  styleClass?: string;
+  data?: unknown;
+}
+export interface TimelinePreviewConfig {
+  type: 'timeline';
+  props?: {
+    value?: TimelinePreviewItem[];
+    align?: 'left' | 'right' | 'alternate';
+    orientation?: 'vertical' | 'horizontal';
+    connector?: 'solid' | 'dashed' | 'dotted' | 'none';
+    markerSize?: 'sm' | 'md' | 'lg';
+    opposite?: boolean;
+    showMarkers?: boolean;
+    showConnector?: boolean;
+    disabled?: boolean;
+    ariaLabel?: string;
+    customMarker?: boolean;
+    customContent?: boolean;
+    customOpposite?: boolean;
+  };
+}
+
+
+export interface TooltipPreviewConfig {
+  type: 'tooltip';
+
+  props?: {
+    content?: string;
+    placement?: 'top' | 'bottom' | 'left' | 'right' | 'auto';
+    triggerMode?: 'hover' | 'focus' | 'click' | 'manual';
+    showDelay?: number;
+    hideDelay?: number;
+    showArrow?: boolean;
+    maxWidth?: string;
+    disabled?: boolean;
+    backgroundColor?: string | null;
+    textColor?: string | null;
+    borderColor?: string | null;
+    action?:
+      | 'basic'
+      | 'placement'
+      | 'auto-placement'
+      | 'focus'
+      | 'click'
+      | 'delay'
+      | 'no-arrow'
+      | 'max-width'
+      | 'disabled'
+      | 'manual'
+      | 'custom-colors'
+      | 'events';
+  };
+}
+
+export type ToastPreviewAction =
+  | 'basic'
+  | 'severity'
+  | 'position'
+  | 'sticky'
+  | 'lifetime'
+  | 'non-closable'
+  | 'custom-icon'
+  | 'keyed'
+  | 'service-methods';
+
+export interface ToastPreviewConfig {
+  type: 'toast';
+  props?: {
+    position?: SuvyomToastPosition;
+    action?: ToastPreviewAction;
+  };
+}
+export type MessagePreviewSeverity =
+  | 'success'
+  | 'info'
+  | 'warn'
+  | 'error'
+  | 'secondary'
+  | 'contrast';
+
+export interface MessagePreviewItem {
+  text: string;
+  severity?: MessagePreviewSeverity;
+}
+
+export interface MessagePreviewConfig {
+  type: 'message';
+  props?: {
+    text?: string;
+    severity?: MessagePreviewSeverity;
+    closable?: boolean;
+    icon?: SuvyomIconName | null;
+    messages?: MessagePreviewItem[];
+    showEventHint?: boolean;
+  };
+}
+export interface GalleryPreviewItem {
+  id: string;
+  src: string;
+  alt?: string;
+  title?: string;
+}
+export interface SkeletonPreviewConfig {
+  type: 'skeleton';
+  props?: {
+    width?: string;
+    height?: string;
+    shape?: 'rectangle' | 'circle';
+    animation?: 'pulse' | 'wave' | 'none';
+    borderRadius?: string | null;
+  };
+}
+export interface GalleryPreviewConfig {
+  type: 'gallery';
+  props?: {
+    items?: GalleryPreviewItem[];
+    columns?: number;
+    showThumbnails?: boolean;
+  };
+}
+export interface PopoverPreviewConfig {
+  type: 'popover';
+  props?: {
+    placement?: 'top' | 'bottom' | 'left' | 'right' | 'auto';
+    align?: 'start' | 'center' | 'end';
+    trigger?: 'click' | 'hover' | 'manual';
+    width?: string;
+    maxWidth?: string;
+    maxHeight?: string;
+    showArrow?: boolean;
+    dismissOnOutsideClick?: boolean;
+    dismissOnEscape?: boolean;
+    closeOnTriggerClick?: boolean;
+    open?: boolean;
+    triggerLabel?: string;
+    header?: string;
+    content?: string;
+    footer?: string;
+  };
+}
+export interface ConfirmDialogPreviewConfig {
+  type: 'confirm-dialog';
+  props?: {
+    title?: string;
+    message?: string;
+    description?: string;
+    headless?: boolean;
+    position?:
+      | 'top-left'
+      | 'top-center'
+      | 'top-right'
+      | 'center-left'
+      | 'center'
+      | 'center-right'
+      | 'bottom-left'
+      | 'bottom-center'
+      | 'bottom-right';
+    severity?: 'primary' | 'success' | 'warning' | 'danger';
+    icon?: SuvyomIconName | null;
+    confirmLabel?: string;
+    cancelLabel?: string;
+    showCancel?: boolean;
+    showCloseButton?: boolean;
+    closeOnBackdrop?: boolean;
+    closeOnEscape?: boolean;
+    loading?: boolean;
+    disabled?: boolean;
+    ariaLabel?: string;
+    visible?: boolean;
+    headlessTitle?: string;
+    headlessMessage?: string;
+  };
+}
+export interface SpeedDialPreviewConfig {
+  type: 'speed-dial';
+  props?: {
+    items?: SuvyomSpeedDialItem[];
+    type?: 'linear' | 'circle' | 'semi-circle' | 'quarter-circle';
+    direction?:
+      | 'up'
+      | 'down'
+      | 'left'
+      | 'right'
+      | 'up-left'
+      | 'up-right'
+      | 'down-left'
+      | 'down-right';
+    trigger?: 'click' | 'hover';
+    radius?: number;
+    mask?: boolean;
+    disabled?: boolean;
+    hideOnClickOutside?: boolean;
+    closeOnAction?: boolean;
+    rotateAnimation?: boolean;
+    showIcon?: SuvyomIconName;
+    hideIcon?: SuvyomIconName;
+    ariaLabel?: string;
+    buttonClassName?: string;
+    buttonStyle?: Record<string, string>;
+    transitionDuration?: number;
+    transitionDelay?: number;
+    transitionTimingFunction?: string;
+    visible?: boolean;
+  };
+}
+export interface PanelPreviewConfig {
+  type: 'panel';
+  props?: {
+    header?: string;
+    subtitle?: string;
+    icon?: SuvyomIconName | null;
+    toggleable?: boolean;
+    collapsed?: boolean;
+    expandIcon?: SuvyomIconName;
+    collapseIcon?: SuvyomIconName;
+    togglePosition?: 'start' | 'end';
+    padding?: 'none' | 'sm' | 'md' | 'lg';
+    radius?: 'none' | 'sm' | 'md' | 'lg';
+    bordered?: boolean;
+    shadow?: boolean;
+    disabled?: boolean;
+    ariaLabel?: string;
+    headerAction?: string;
+    content?: string;
+    footer?: string;
+  };
+}
+export interface SplitterPreviewConfig {
+  type: 'splitter';
+  props?: {
+    orientation?: 'horizontal' | 'vertical';
+    value?: number;
+    minSize?: number;
+    minSizeAfter?: number;
+    step?: number;
+    gutterSize?: number;
+    disabled?: boolean;
+    ariaLabel?: string;
+    beforeContent?: string;
+    afterContent?: string;
+  };
+}
+export interface ToggleButtonPreviewConfig {
+  type: 'toggle-button';
+  props?: {
+    label?: string;
+    checked?: boolean;
+    size?: 'sm' | 'md' | 'lg';
+    variant?: 'default' | 'outline' | 'ghost';
+    disabled?: boolean;
+    readonly?: boolean;
+    ariaLabel?: string;
+    leadingText?: string;
+    trailingText?: string;
+  };
+}
+export interface CarouselPreviewItem {
+  id: string;
+  title?: string;
+  description?: string;
+  image?: string;
+  alt?: string;
+}
+
+export interface CarouselPreviewConfig {
+  type: 'carousel';
+  props?: {
+    items?: CarouselPreviewItem[];
+    numVisible?: number;
+    numScroll?: number;
+    circular?: boolean;
+    autoplayInterval?: number;
+    showIndicators?: boolean;
+    showNavigators?: boolean;
+  };
+}
+export interface FieldsetPreviewConfig {
+  type: 'fieldset';
+  props?: {
+    legend?: string;
+    subtitle?: string;
+    icon?: SuvyomIconName | null;
+    toggleable?: boolean;
+    collapsed?: boolean;
+    expandIcon?: SuvyomIconName;
+    collapseIcon?: SuvyomIconName;
+    disabled?: boolean;
+    padding?: 'none' | 'sm' | 'md' | 'lg';
+    radius?: 'none' | 'sm' | 'md' | 'lg';
+    borderColor?: string | null;
+    ariaLabel?: string;
+    projectedLegend?: string;
+    header?: string;
+    content?: string;
+    footer?: string;
+  };
+}
 
 export interface CheckboxPreviewConfig {
   type: 'checkbox';
@@ -180,6 +643,15 @@ export interface DatePickerPreviewConfig {
   };
   showSelectedValue?: boolean;
   selectedValueLabel?: string;
+}
+export interface IconPreviewConfig {
+  type: 'icon';
+  props?: {
+    name?: SuvyomIconName;
+    names?: SuvyomIconName[];
+    size?: SuvyomIconSize;
+    ariaLabel?: string;
+  };
 }
 export interface FileUploadPreviewConfig {
   type: 'file-upload';
@@ -508,7 +980,6 @@ export interface TextareaPreviewConfig {
     spellcheck?: boolean;
   };
 }
-
 export interface ToggleSwitchPreviewConfig {
   type: 'toggle-switch';
   props?: {
@@ -527,7 +998,6 @@ export interface ToggleSwitchPreviewConfig {
     ariaLabel?: string;
   };
 }
-
 export interface DataViewPreviewConfig {
   type: 'data-view';
 
@@ -657,7 +1127,6 @@ export interface TablePreviewConfig {
     dataKey?: string;
   };
 }
-
 export interface TreePreviewNode {
   key?: string | number;
   label: string;
@@ -669,7 +1138,6 @@ export interface TreePreviewNode {
   disabled?: boolean;
   selectable?: boolean;
 }
-
 export interface TreePreviewConfig {
   type: 'tree';
   props?: {
@@ -697,7 +1165,6 @@ export interface TreeTablePreviewNode {
   selectable?: boolean;
   disabled?: boolean;
 }
-
 export interface TreeTablePreviewColumn {
   field: string;
   header: string;
@@ -706,7 +1173,6 @@ export interface TreeTablePreviewColumn {
   minWidth?: string;
   align?: 'left' | 'center' | 'right';
 }
-
 export interface TreeTablePreviewConfig {
   type: 'tree-table';
   props?: {
@@ -732,5 +1198,152 @@ export interface TreeTablePreviewConfig {
     emptyMessage?: string;
     loadingMessage?: string;
     ariaLabel?: string;
+  };
+}
+export interface BreadcrumbPreviewItem {
+  label: string;
+  url?: string;
+  disabled?: boolean;
+}
+export interface BreadcrumbPreviewConfig {
+  type: 'breadcrumb';
+  props?: {
+    items?: BreadcrumbPreviewItem[];
+    separator?: string;
+    ariaLabel?: string;
+  };
+}
+export interface CommandMenuPreviewCommand {
+  id: string;
+  label: string;
+  icon?: SuvyomIconName;
+  group?: string;
+  keywords?: string[];
+  shortcut?: string;
+  disabled?: boolean;
+}
+export interface CommandMenuPreviewConfig {
+  type: 'command-menu';
+  props?: {
+    commands?: CommandMenuPreviewCommand[];
+    shortcut?: string;
+    placeholder?: string;
+  };
+}
+export interface ContextMenuPreviewConfig {
+  type: 'context-menu';
+  props?: {
+    items?: SuvyomMenuItem[];
+    ariaLabel?: string;
+  };
+}
+export interface DockPreviewConfig {
+  type: 'dock';
+  props?: {
+    items?: SuvyomDockItem[];
+    position?: 'top' | 'bottom' | 'left' | 'right';
+    orientation?: 'horizontal' | 'vertical';
+    showLabels?: boolean;
+    activeId?: string | null;
+  };
+}
+export interface MegaMenuPreviewConfig {
+  type: 'mega-menu';
+  props?: {
+    sections?: SuvyomMegaMenuSection[];
+    ariaLabel?: string;
+  };
+}
+export interface MenuPreviewConfig {
+  type: 'menu';
+  props?: {
+    items?: SuvyomMenuItem[];
+    popup?: boolean;
+    ariaLabel?: string;
+  };
+}
+export interface MenubarPreviewConfig {
+  type: 'menubar';
+  props?: {
+    items?: SuvyomMenuItem[];
+    ariaLabel?: string;
+  };
+}
+export interface StepperPreviewStep {
+  id?: string;
+  label: string;
+  description?: string;
+  icon?: SuvyomIconName | null;
+  disabled?: boolean;
+  optional?: boolean;
+}
+export interface StepperPreviewConfig {
+  type: 'stepper';
+  props?: {
+    steps?: StepperPreviewStep[];
+    activeIndex?: number;
+    orientation?: 'horizontal' | 'vertical';
+    linear?: boolean;
+    clickable?: boolean;
+    showNavigation?: boolean;
+    nextLabel?: string;
+    previousLabel?: string;
+    ariaLabel?: string;
+  };
+}
+export interface TabsPreviewTab {
+  id?: string;
+  label: string;
+  icon?: SuvyomIconName | null;
+  disabled?: boolean;
+}
+export interface TabsPreviewConfig {
+  type: 'tabs';
+  props?: {
+    tabs?: TabsPreviewTab[];
+    activeIndex?: number;
+    orientation?: 'horizontal' | 'vertical';
+    ariaLabel?: string;
+  };
+}
+export interface AccordionPreviewItem {
+  id: string;
+  title: string;
+  disabled?: boolean;
+  expandedByDefault?: boolean;
+}
+export interface AccordionPreviewConfig {
+  type: 'accordion';
+  props?: {
+    items?: AccordionPreviewItem[];
+    mode?: 'single' | 'multiple';
+    disabled?: boolean;
+    bordered?: boolean;
+  };
+}
+export interface CardPreviewConfig {
+  type: 'card';
+  props?: {
+    title?: string;
+    subtitle?: string;
+    variant?: 'outlined' | 'elevated' | 'filled';
+    color?:
+      | 'primary'
+      | 'secondary'
+      | 'success'
+      | 'info'
+      | 'warning'
+      | 'danger'
+      | 'neutral';
+    padding?: 'none' | 'sm' | 'md' | 'lg';
+    radius?: 'none' | 'sm' | 'md' | 'lg';
+    ariaLabel?: string;
+    backgroundColor?: string | null;
+    borderColor?: string | null;
+    textColor?: string | null;
+    header?: string;
+    media?: string;
+    content?: string;
+    footer?: string;
   };
 }

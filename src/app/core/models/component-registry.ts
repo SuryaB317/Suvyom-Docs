@@ -119,8 +119,7 @@ export const COMPONENT_CATEGORIES: ComponentCategory[] = [
       'Present visual content, loading states, and rich media in engaging layouts.',
     components: [
       { name: 'Carousel', slug: 'carousel', category: 'Media & Display', description: 'Browse through multiple items or pieces of content in a navigable sequence.' },
-      { name: 'Compare', slug: 'compare', category: 'Media & Display', description: 'Present visual content side by side to help users identify differences.' },
-      { name: 'Gallery', slug: 'gallery', category: 'Media & Display', description: 'Display collections of images and visual assets in an organized layout.' },
+     { name: 'Gallery', slug: 'gallery', category: 'Media & Display', description: 'Display collections of images and visual assets in an organized layout.' },
       { name: 'Icons', slug: 'icons', category: 'Media & Display', description: 'Use consistent visual symbols to communicate actions, states, and information.' },
       { name: 'Skeleton', slug: 'skeleton', category: 'Media & Display', description: 'Display placeholder shapes that represent content while data is loading.' },
     ],

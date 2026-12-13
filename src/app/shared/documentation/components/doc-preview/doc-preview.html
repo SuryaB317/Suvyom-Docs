@@ -795,3 +795,959 @@
     />
   </div>
 }
+@else if (preview.type === 'breadcrumb') {
+  <div class="breadcrumb-preview">
+    <suv-breadcrumb
+      [items]="preview.props?.items ?? []"
+      [separator]="preview.props?.separator ?? '/'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Breadcrumb'"
+    />
+  </div>
+}
+@else if (preview.type === 'command-menu') {
+  <div class="command-menu-preview">
+    <button
+      type="button"
+      class="command-menu-preview__trigger"
+      (click)="setCommandMenuVisibility(true)"
+    >
+      Open Command Menu
+    </button>
+
+    <suv-command-menu
+      [visible]="getCommandMenuVisibility()"
+      (visibleChange)="setCommandMenuVisibility($event)"
+      [commands]="preview.props?.commands ?? []"
+      [shortcut]="preview.props?.shortcut ?? 'l'"
+      [placeholder]="preview.props?.placeholder ?? 'Search commands...'"
+      (itemSelect)="setCommandMenuSelection($event)"
+    />
+  </div>
+}
+@else if (preview.type === 'context-menu') {
+  <div class="context-menu-preview">
+    <suv-context-menu
+      [items]="preview.props?.items ?? []"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Context menu'"
+      (itemSelect)="onContextMenuItemSelect($event)"
+    >
+      <div class="context-menu-preview__target">
+        <span class="context-menu-preview__hint">Right-click here</span>
+        <span class="context-menu-preview__description">
+          Open the contextual actions menu
+        </span>
+      </div>
+    </suv-context-menu>
+  </div>
+}
+@else if (preview.type === 'dock') {
+  <div class="dock-preview">
+    <button
+      type="button"
+      class="dock-preview__toggle"
+      (click)="setDockVisibility(!getDockVisibility())"
+    >
+      {{ getDockVisibility() ? 'Hide Dock' : 'Show Dock' }}
+    </button>
+
+    @if (getDockVisibility()) {
+      <div class="dock-preview__stage">
+        <suv-dock
+          [items]="preview.props?.items ?? []"
+          [position]="preview.props?.position ?? 'bottom'"
+          [orientation]="preview.props?.orientation ?? 'horizontal'"
+          [showLabels]="preview.props?.showLabels ?? false"
+          [activeId]="getDockActiveId()"
+          (activeIdChange)="setDockActiveId($event)"
+        />
+      </div>
+    }
+  </div>
+}
+@else if (preview.type === 'mega-menu') {
+  <div class="mega-menu-preview">
+    <suv-mega-menu
+      [sections]="preview.props?.sections ?? []"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Main navigation'"
+    />
+  </div>
+}
+@else if (preview.type === 'menu') {
+  <div class="menu-preview">
+    @if (preview.props?.popup) {
+      <div class="menu-preview__popup-trigger">
+        <button
+          type="button"
+          (click)="menu.toggle($event)"
+        >
+          Toggle Menu
+        </button>
+
+        <suv-menu
+          #menu
+          [items]="preview.props?.items ?? []"
+          [popup]="true"
+          [ariaLabel]="preview.props?.ariaLabel ?? 'Menu'"
+        />
+      </div>
+    } @else {
+      <suv-menu
+        [items]="preview.props?.items ?? []"
+        [ariaLabel]="preview.props?.ariaLabel ?? 'Menu'"
+      />
+    }
+  </div>
+}
+@else if (preview.type === 'menubar') {
+  <div class="menubar-preview">
+    <suv-menubar
+      [items]="preview.props?.items ?? []"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Main menu'"
+      (itemSelect)="setSelectedItem($event)"
+    />
+  </div>
+}
+@else if (preview.type === 'stepper') {
+  <div class="stepper-preview">
+    <suv-stepper
+      [activeIndex]="getStepperActiveIndex()"
+      (activeIndexChange)="setStepperActiveIndex($event)"
+      [orientation]="preview.props?.orientation ?? 'horizontal'"
+      [linear]="preview.props?.linear ?? true"
+      [clickable]="preview.props?.clickable ?? true"
+      [showNavigation]="preview.props?.showNavigation ?? true"
+      [nextLabel]="preview.props?.nextLabel ?? 'Next'"
+      [previousLabel]="preview.props?.previousLabel ?? 'Previous'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Progress steps'"
+    >
+      @for (step of preview.props?.steps ?? []; track step.id ?? $index) {
+        <suv-step
+          [id]="step.id ?? ''"
+          [label]="step.label"
+          [description]="step.description ?? ''"
+          [icon]="step.icon ?? null"
+          [disabled]="step.disabled ?? false"
+          [optional]="step.optional ?? false"
+        >
+          <div class="stepper-preview__content">
+            <h4>{{ step.label }}</h4>
+            <p>{{ step.description ?? 'Content for this step.' }}</p>
+          </div>
+        </suv-step>
+      }
+    </suv-stepper>
+  </div>
+}
+@else if (preview.type === 'tabs') {
+  <div class="tabs-preview">
+    <suv-tabs
+      [activeIndex]="getTabsActiveIndex()"
+      (activeIndexChange)="setTabsActiveIndex($event)"
+      [orientation]="preview.props?.orientation ?? 'horizontal'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Tabs'"
+    >
+      @for (tab of preview.props?.tabs ?? []; track tab.id ?? $index) {
+        <suv-tab
+          [id]="tab.id ?? ''"
+          [label]="tab.label"
+          [icon]="tab.icon ?? null"
+          [disabled]="tab.disabled ?? false"
+        >
+          <div class="tabs-preview__content">
+            <h4>{{ tab.label }}</h4>
+            <p>Content for {{ tab.label }} tab.</p>
+          </div>
+        </suv-tab>
+      }
+    </suv-tabs>
+  </div>
+}
+@else if (preview.type === 'accordion') {
+  <div class="accordion-preview">
+    <suv-accordion
+      [mode]="preview.props?.mode ?? 'single'"
+      [disabled]="preview.props?.disabled ?? false"
+      [bordered]="preview.props?.bordered ?? true"
+    >
+      @for (item of preview.props?.items ?? []; track item.id) {
+        <suv-accordion-item
+          [id]="item.id"
+          [title]="item.title"
+          [disabled]="item.disabled ?? false"
+          [expandedByDefault]="item.expandedByDefault ?? false"
+        >
+          <div class="accordion-preview__content">
+            <p>
+              This is the content for {{ item.title }}.
+              You can place text, components, and other content here.
+            </p>
+          </div>
+        </suv-accordion-item>
+      }
+    </suv-accordion>
+  </div>
+}
+@else if (preview.type === 'card') {
+  <div class="card-preview">
+    <suv-card
+      [title]="preview.props?.title ?? ''"
+      [subtitle]="preview.props?.subtitle ?? ''"
+      [variant]="preview.props?.variant ?? 'outlined'"
+      [color]="preview.props?.color ?? 'primary'"
+      [padding]="preview.props?.padding ?? 'md'"
+      [radius]="preview.props?.radius ?? 'md'"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+      [backgroundColor]="preview.props?.backgroundColor ?? null"
+      [borderColor]="preview.props?.borderColor ?? null"
+      [textColor]="preview.props?.textColor ?? null"
+    >
+      @if (preview.props?.header) {
+        <div suv-card-header>
+          {{ preview.props.header }}
+        </div>
+      }
+
+      @if (preview.props?.media) {
+        <div suv-card-media class="card-preview__media">
+          {{ preview.props.media }}
+        </div>
+      }
+
+      @if (preview.props?.content) {
+        <div suv-card-content>
+          {{ preview.props.content }}
+        </div>
+      }
+
+      @if (preview.props?.footer) {
+        <div suv-card-footer>
+          {{ preview.props.footer }}
+        </div>
+      }
+    </suv-card>
+  </div>
+}
+@else if (preview.type === 'divider') {
+  <div
+    class="divider-preview"
+    [class.divider-preview--vertical]="
+      preview.props?.orientation === 'vertical'
+    "
+  >
+    <suv-divider
+      [orientation]="preview.props?.orientation ?? 'horizontal'"
+      [type]="preview.props?.type ?? 'solid'"
+      [align]="preview.props?.align ?? 'center'"
+      [label]="preview.props?.label ?? ''"
+      [color]="preview.props?.color ?? null"
+      [thickness]="preview.props?.thickness ?? 1"
+      [gap]="preview.props?.gap ?? '0.75rem'"
+      [spacing]="preview.props?.spacing ?? '1rem'"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Separator'"
+    >
+      @if (preview.props?.projectedContent && !preview.props?.label) {
+        <span>{{ preview.props.projectedContent }}</span>
+      }
+    </suv-divider>
+  </div>
+}
+@else if (preview.type === 'fieldset') {
+  <div class="fieldset-preview">
+    <suv-fieldset
+      [legend]="preview.props?.legend ?? ''"
+      [subtitle]="preview.props?.subtitle ?? ''"
+      [icon]="preview.props?.icon ?? null"
+      [toggleable]="preview.props?.toggleable ?? false"
+      [collapsed]="getFieldsetCollapsed()"
+      (collapsedChange)="setFieldsetCollapsed($event)"
+      [expandIcon]="preview.props?.expandIcon ?? 'chevron-down'"
+      [collapseIcon]="preview.props?.collapseIcon ?? 'chevron-up'"
+      [disabled]="preview.props?.disabled ?? false"
+      [padding]="preview.props?.padding ?? 'md'"
+      [radius]="preview.props?.radius ?? 'md'"
+      [borderColor]="preview.props?.borderColor ?? null"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+    >
+      @if (preview.props?.projectedLegend) {
+        <span suv-fieldset-legend>
+          {{ preview.props.projectedLegend }}
+        </span>
+      }
+
+      @if (preview.props?.header) {
+        <div suv-fieldset-header>
+          {{ preview.props.header }}
+        </div>
+      }
+
+      @if (preview.props?.content) {
+        <div class="fieldset-preview__content">
+          {{ preview.props.content }}
+        </div>
+      }
+
+      @if (preview.props?.footer) {
+        <div suv-fieldset-footer>
+          {{ preview.props.footer }}
+        </div>
+      }
+    </suv-fieldset>
+  </div>
+}
+@else if (preview.type === 'panel') {
+  <div class="panel-preview">
+    <suv-panel
+      [header]="preview.props?.header ?? ''"
+      [subtitle]="preview.props?.subtitle ?? ''"
+      [icon]="preview.props?.icon ?? null"
+      [toggleable]="preview.props?.toggleable ?? false"
+      [collapsed]="getPanelCollapsed()"
+      (collapsedChange)="setPanelCollapsed($event)"
+      [expandIcon]="preview.props?.expandIcon ?? 'chevron-down'"
+      [collapseIcon]="preview.props?.collapseIcon ?? 'chevron-up'"
+      [togglePosition]="preview.props?.togglePosition ?? 'end'"
+      [padding]="preview.props?.padding ?? 'md'"
+      [radius]="preview.props?.radius ?? 'md'"
+      [bordered]="preview.props?.bordered ?? true"
+      [shadow]="preview.props?.shadow ?? false"
+      [disabled]="preview.props?.disabled ?? false"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+    >
+      @if (preview.props?.headerAction) {
+        <span suv-panel-actions class="panel-preview__action">
+          {{ preview.props.headerAction }}
+        </span>
+      }
+
+      @if (preview.props?.content) {
+        <div class="panel-preview__content">
+          {{ preview.props.content }}
+        </div>
+      }
+
+      @if (preview.props?.footer) {
+        <div suv-panel-footer class="panel-preview__footer">
+          {{ preview.props.footer }}
+        </div>
+      }
+    </suv-panel>
+  </div>
+}
+@else if (preview.type === 'splitter') {
+  <div
+    class="splitter-preview"
+    [class.splitter-preview--vertical]="
+      preview.props?.orientation === 'vertical'
+    "
+  >
+    <suv-splitter
+      [orientation]="preview.props?.orientation ?? 'horizontal'"
+      [value]="getSplitterValue()"
+      (valueChange)="setSplitterValue($event)"
+      [minSize]="preview.props?.minSize ?? 10"
+      [minSizeAfter]="preview.props?.minSizeAfter ?? 10"
+      [step]="preview.props?.step ?? 5"
+      [gutterSize]="preview.props?.gutterSize ?? 8"
+      [disabled]="preview.props?.disabled ?? false"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Resize panels'"
+    >
+      <div suv-splitter-before class="splitter-preview__panel">
+        <span class="splitter-preview__label">
+          {{ preview.props?.beforeContent ?? 'First Panel' }}
+        </span>
+      </div>
+
+
+<div suv-splitter-after class="splitter-preview__panel">
+<span class="splitter-preview__label">
+{{ preview.props?.afterContent ?? 'Second Panel' }}
+</span>
+</div>
+</suv-splitter>
+
+  </div>
+}
+@else if (preview.type === 'button') {
+  <div
+    class="button-preview"
+    [class.button-preview--full-width]="preview.props?.fullWidth ?? false"
+  >
+    <suv-button
+      [variant]="preview.props?.variant ?? 'primary'"
+      [size]="preview.props?.size ?? 'md'"
+      [type]="preview.props?.type ?? 'button'"
+      [disabled]="preview.props?.disabled ?? false"
+      [loading]="preview.props?.loading ?? false"
+      [fullWidth]="preview.props?.fullWidth ?? false"
+      [ariaLabel]="preview.props?.ariaLabel"
+      [loadingText]="preview.props?.loadingText ?? 'Loading'"
+      (clicked)="handleButtonPreviewClick($event)"
+    >
+      @if (preview.props?.leadingText) {
+        <span suvyomButtonLeading>
+          {{ preview.props.leadingText }}
+        </span>
+      }
+
+
+{{ preview.props?.label ?? 'Button' }}
+
+@if (preview.props?.trailingText) {
+<span suvyomButtonTrailing>
+{{ preview.props.trailingText }}
+</span>
+}
+</suv-button>
+
+@if (!preview.props?.disabled && !preview.props?.loading) {
+<p class="button-preview__feedback" aria-live="polite">
+@if (getButtonClickCount() > 0) {
+Button clicked {{ getButtonClickCount() }} time(s).
+}
+</p>
+}
+
+  </div>
+}
+@else if (preview.type === 'speed-dial') {
+  <div class="speed-dial-preview">
+    <div class="speed-dial-preview__stage">
+      <suv-speed-dial
+        [items]="preview.props?.items ?? []"
+        [type]="preview.props?.type ?? 'linear'"
+        [direction]="preview.props?.direction ?? 'up'"
+        [trigger]="preview.props?.trigger ?? 'click'"
+        [radius]="preview.props?.radius ?? 80"
+        [mask]="preview.props?.mask ?? false"
+        [disabled]="preview.props?.disabled ?? false"
+        [hideOnClickOutside]="preview.props?.hideOnClickOutside ?? true"
+        [closeOnAction]="preview.props?.closeOnAction ?? true"
+        [rotateAnimation]="preview.props?.rotateAnimation ?? true"
+        [showIcon]="preview.props?.showIcon ?? 'plus'"
+        [hideIcon]="preview.props?.hideIcon ?? 'x'"
+        [ariaLabel]="preview.props?.ariaLabel ?? 'Open quick actions'"
+        [buttonClassName]="preview.props?.buttonClassName ?? ''"
+        [buttonStyle]="preview.props?.buttonStyle ?? {}"
+        [transitionDuration]="preview.props?.transitionDuration ?? 250"
+        [transitionDelay]="preview.props?.transitionDelay ?? 30"
+        [transitionTimingFunction]="
+          preview.props?.transitionTimingFunction ??
+          'cubic-bezier(0.2, 0.8, 0.2, 1)'
+        "
+        [visible]="getSpeedDialVisibility()"
+        (visibleChange)="setSpeedDialVisibility($event)"
+        (onAction)="handleSpeedDialAction()"
+      />
+    </div>
+
+    <p class="speed-dial-preview__feedback" aria-live="polite">
+      Actions selected: {{ getSpeedDialActionCount() }}
+    </p>
+  </div>
+}
+@else if (preview.type === 'toggle-button') {
+  <div class="toggle-button-preview">
+    <suv-toggle-button
+      [checked]="getToggleButtonState()"
+      (checkedChange)="setToggleButtonState($event)"
+      [size]="preview.props?.size ?? 'md'"
+      [variant]="preview.props?.variant ?? 'default'"
+      [disabled]="preview.props?.disabled ?? false"
+      [readonly]="preview.props?.readonly ?? false"
+      [ariaLabel]="preview.props?.ariaLabel ?? ''"
+    >
+      @if (preview.props?.leadingText) {
+        <span suvyomToggleLeading>
+          {{ preview.props?.leadingText }}
+        </span>
+      }
+
+      {{ preview.props?.label ?? 'Toggle me' }}
+
+      @if (preview.props?.trailingText) {
+        <span suvyomToggleTrailing>
+          {{ preview.props?.trailingText }}
+        </span>
+      }
+    </suv-toggle-button>
+
+    <span class="toggle-button-preview__state" aria-live="polite">
+      {{ getToggleButtonState() ? 'Pressed' : 'Not pressed' }}
+    </span>
+  </div>
+}
+@else if (preview.type === 'confirm-dialog') {
+  <div class="confirm-dialog-preview">
+    <button
+      type="button"
+      class="confirm-dialog-preview__trigger"
+      (click)="setConfirmDialogVisibility(true)"
+    >
+      Open Confirmation Dialog
+    </button>
+
+    <suv-confirm-dialog
+      [open]="getConfirmDialogVisibility()"
+      (openChange)="setConfirmDialogVisibility($event)"
+      [title]="preview.props?.title ?? 'Confirm Action'"
+      [message]="preview.props?.message ?? 'Are you sure you want to continue?'"
+      [description]="preview.props?.description ?? ''"
+      [headless]="preview.props?.headless ?? false"
+      [position]="preview.props?.position ?? 'center'"
+      [severity]="preview.props?.severity ?? 'primary'"
+      [icon]="preview.props?.icon ?? null"
+      [confirmLabel]="preview.props?.confirmLabel ?? 'Confirm'"
+      [cancelLabel]="preview.props?.cancelLabel ?? 'Cancel'"
+      [showCancel]="preview.props?.showCancel ?? true"
+      [showCloseButton]="preview.props?.showCloseButton ?? false"
+      [closeOnBackdrop]="preview.props?.closeOnBackdrop ?? true"
+      [closeOnEscape]="preview.props?.closeOnEscape ?? true"
+      [loading]="preview.props?.loading ?? false"
+      [disabled]="preview.props?.disabled ?? false"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Confirmation dialog'"
+      (confirmed)="handleConfirmDialogConfirmed()"
+      (cancelled)="handleConfirmDialogCancelled()"
+    >
+      @if (preview.props?.headless) {
+        <div class="confirm-dialog-preview__custom">
+          <h3>
+            {{ preview.props?.headlessTitle ?? 'Custom confirmation' }}
+          </h3>
+          <p>
+            {{ preview.props?.headlessMessage ?? 'Custom projected content.' }}
+          </p>
+          <button
+            type="button"
+            (click)="setConfirmDialogVisibility(false)"
+          >
+            Close
+          </button>
+        </div>
+      }
+    </suv-confirm-dialog>
+
+    @if (getConfirmDialogStatus()) {
+      <p class="confirm-dialog-preview__status" aria-live="polite">
+        {{ getConfirmDialogStatus() }}
+      </p>
+    }
+  </div>
+}
+@else if (preview.type === 'confirm-popup') {
+  <div class="confirm-popup-preview">
+    <suv-confirm-popup
+      [open]="getConfirmPopupOpen()"
+      (openChange)="setConfirmPopupOpen($event)"
+      [message]="preview.props?.message ?? 'Are you sure you want to proceed?'"
+      [description]="preview.props?.description ?? ''"
+      [severity]="preview.props?.severity ?? 'warning'"
+      [placement]="preview.props?.placement ?? 'bottom'"
+      [align]="preview.props?.align ?? 'start'"
+      [confirmLabel]="preview.props?.confirmLabel ?? 'Confirm'"
+      [cancelLabel]="preview.props?.cancelLabel ?? 'Cancel'"
+      [showIcon]="preview.props?.showIcon ?? true"
+      [showCancel]="preview.props?.showCancel ?? true"
+      [disabled]="preview.props?.disabled ?? false"
+      [loading]="preview.props?.loading ?? false"
+      [closeOnEscape]="preview.props?.closeOnEscape ?? true"
+      [closeOnOutsideClick]="preview.props?.closeOnOutsideClick ?? true"
+      [closeOnConfirm]="preview.props?.closeOnConfirm ?? true"
+      (confirmed)="handleConfirmPopupConfirmed()"
+      (cancelled)="handleConfirmPopupCancelled()"
+    >
+      <button
+        type="button"
+        class="confirm-popup-preview__trigger"
+      >
+        {{ preview.props?.triggerLabel ?? 'Open confirmation' }}
+      </button>
+
+@if (preview.props?.content) {
+        <div suv-confirm-popup-content>
+          <p>{{ preview.props?.content }}</p>
+        </div>
+      }
+    </suv-confirm-popup>
+
+@if (getConfirmPopupStatus()) {
+      <p class="confirm-popup-preview__status" aria-live="polite">
+        {{ getConfirmPopupStatus() }}
+      </p>
+    }
+  </div>
+}
+@else if (preview.type === 'dialog') {
+  <div class="dialog-preview">
+    <button
+      type="button"
+      class="dialog-preview__trigger"
+      (click)="setDialogOpen(true)"
+    >
+      {{ preview.props?.triggerLabel ?? 'Open Dialog' }}
+    </button>
+
+<suv-dialog
+      [open]="getDialogOpen()"
+      (openChange)="setDialogOpen($event)"
+      [title]="preview.props?.title ?? 'Dialog Title'"
+      [subtitle]="preview.props?.subtitle ?? ''"
+      [ariaLabel]="preview.props?.ariaLabel ?? null"
+      [position]="preview.props?.position ?? 'center'"
+      [width]="preview.props?.width ?? '600px'"
+      [height]="preview.props?.height ?? null"
+      [minWidth]="preview.props?.minWidth ?? '320px'"
+      [maxWidth]="preview.props?.maxWidth ?? 'calc(100vw - 2rem)'"
+      [minHeight]="preview.props?.minHeight ?? null"
+      [maxHeight]="preview.props?.maxHeight ?? 'calc(100vh - 2rem)'"
+      [modal]="preview.props?.modal ?? true"
+      [headless]="preview.props?.headless ?? false"
+      [draggable]="preview.props?.draggable ?? false"
+      [resizable]="preview.props?.resizable ?? false"
+      [scrollable]="preview.props?.scrollable ?? true"
+      [dismissible]="preview.props?.dismissible ?? true"
+      [closeOnEscape]="preview.props?.closeOnEscape ?? true"
+      [closeOnBackdrop]="preview.props?.closeOnBackdrop ?? true"
+      [showCloseButton]="preview.props?.showCloseButton ?? true"
+    >
+      @if (preview.props?.headless) {
+        <div class="dialog-preview__headless">
+          <h2>{{ preview.props?.title ?? 'Custom Dialog' }}</h2>
+          <p>
+            {{ preview.props?.headlessContent ?? 'Custom dialog content.' }}
+          </p>
+          <button
+            type="button"
+            class="dialog-preview__action"
+            (click)="setDialogOpen(false)"
+          >
+            Close
+          </button>
+        </div>
+      } @else {
+        @if (preview.props?.header) {
+          <div suv-dialog-header>
+            {{ preview.props?.header }}
+          </div>
+        }
+
+<div class="dialog-preview__content">
+          {{ preview.props?.content ?? 'Dialog content goes here.' }}
+        </div>
+
+@if (preview.props?.footer) {
+          <div suv-dialog-footer>
+            {{ preview.props?.footer }}
+          </div>
+        }
+      }
+    </suv-dialog>
+  </div>
+}
+@else if (preview.type === 'drawer') {
+  <div class="drawer-preview">
+    <button
+      type="button"
+      class="drawer-preview__trigger"
+      (click)="setDrawerOpen(true)"
+    >
+      {{ preview.props?.triggerLabel ?? 'Open Drawer' }}
+    </button>
+
+    <suv-drawer
+      [open]="getDrawerOpen()"
+      (openChange)="setDrawerOpen($event)"
+      (close)="handleDrawerClose()"
+      [position]="preview.props?.position ?? 'right'"
+      [size]="preview.props?.size ?? '400px'"
+      [title]="preview.props?.title ?? 'Drawer'"
+      [subtitle]="preview.props?.subtitle ?? ''"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Drawer preview'"
+      [modal]="preview.props?.modal ?? true"
+      [dismissible]="preview.props?.dismissible ?? true"
+      [closeOnEscape]="preview.props?.closeOnEscape ?? true"
+      [closeOnBackdrop]="preview.props?.closeOnBackdrop ?? true"
+      [showCloseButton]="preview.props?.showCloseButton ?? true"
+    >
+      @if (preview.props?.header) {
+        <div suv-drawer-header>
+          {{ preview.props?.header }}
+        </div>
+      }
+
+      <div class="drawer-preview__content">
+        {{ preview.props?.content ?? 'Drawer content goes here.' }}
+      </div>
+
+      @if (preview.props?.footer) {
+        <div suv-drawer-footer>
+          {{ preview.props?.footer }}
+        </div>
+      }
+    </suv-drawer>
+
+    @if (getDrawerStatus()) {
+      <p class="drawer-preview__status" aria-live="polite">
+        {{ getDrawerStatus() }}
+      </p>
+    }
+  </div>
+}
+@else if (preview.type === 'popover') {
+  <div class="popover-preview">
+    @if (preview.props?.trigger === 'manual') {
+      <button
+        type="button"
+        class="popover-preview__manual-trigger"
+        (click)="togglePopoverOpen()"
+      >
+        {{ getPopoverOpen() ? 'Close Popover' : 'Open Popover' }}
+      </button>
+    }
+
+    <suv-popover
+      [open]="getPopoverOpen()"
+      (openChange)="setPopoverOpen($event)"
+      [placement]="preview.props?.placement ?? 'bottom'"
+      [align]="preview.props?.align ?? 'start'"
+      [trigger]="preview.props?.trigger ?? 'click'"
+      [width]="preview.props?.width ?? '280px'"
+      [maxWidth]="preview.props?.maxWidth ?? 'calc(100vw - 2rem)'"
+      [maxHeight]="preview.props?.maxHeight ?? 'calc(100vh - 2rem)'"
+      [showArrow]="preview.props?.showArrow ?? true"
+      [dismissOnOutsideClick]="preview.props?.dismissOnOutsideClick ?? true"
+      [dismissOnEscape]="preview.props?.dismissOnEscape ?? true"
+      [closeOnTriggerClick]="preview.props?.closeOnTriggerClick ?? true"
+    >
+      <button
+        type="button"
+        suv-popover-trigger
+        class="popover-preview__trigger"
+      >
+        {{ preview.props?.triggerLabel ?? 'Open Popover' }}
+      </button>
+
+      @if (preview.props?.header) {
+        <div suv-popover-header>
+          {{ preview.props?.header }}
+        </div>
+      }
+
+      <div class="popover-preview__content">
+        {{ preview.props?.content ?? 'Popover content goes here.' }}
+      </div>
+
+      @if (preview.props?.footer) {
+        <div suv-popover-footer>
+          {{ preview.props?.footer }}
+        </div>
+      }
+    </suv-popover>
+  </div>
+}
+@else if (preview.type === 'carousel') {
+  <div class="carousel-preview">
+    <suv-carousel
+      [items]="preview.props?.items ?? []"
+      [numVisible]="preview.props?.numVisible ?? 1"
+      [numScroll]="preview.props?.numScroll ?? 1"
+      [circular]="preview.props?.circular ?? false"
+      [autoplayInterval]="preview.props?.autoplayInterval ?? 0"
+      [showIndicators]="preview.props?.showIndicators ?? true"
+      [showNavigators]="preview.props?.showNavigators ?? true"
+    />
+  </div>
+}
+@else if (preview.type === 'gallery') {
+  <div class="gallery-preview">
+    <suv-gallery
+      [items]="preview.props?.items ?? []"
+      [columns]="preview.props?.columns ?? 4"
+      [showThumbnails]="preview.props?.showThumbnails ?? true"
+    />
+  </div>
+}
+@else if (preview.type === 'icon') {
+  <div class="icon-preview">
+    @if (preview.props?.names?.length) {
+      <div class="icon-preview__grid">
+        @for (name of preview.props?.names ?? []; track name) {
+          <div class="icon-preview__item">
+            <suv-icon
+              [name]="name"
+              [size]="preview.props?.size ?? 'md'"
+            />
+            <span>{{ name }}</span>
+          </div>
+        }
+      </div>
+    } @else {
+      <suv-icon
+        [name]="preview.props?.name ?? 'search'"
+        [size]="preview.props?.size ?? 'md'"
+        [ariaLabel]="preview.props?.ariaLabel"
+      />
+    }
+  </div>
+}
+@else if (preview.type === 'skeleton') {
+  <div class="skeleton-preview">
+    <suv-skeleton
+      [width]="preview.props?.width ?? '100%'"
+      [height]="preview.props?.height ?? '1rem'"
+      [shape]="preview.props?.shape ?? 'rectangle'"
+      [animation]="preview.props?.animation ?? 'pulse'"
+      [borderRadius]="preview.props?.borderRadius ?? null"
+    />
+  </div>
+}
+@else if (preview.type === 'message') {
+  <div class="message-preview">
+    @if (preview.props?.messages?.length) {
+      <div class="message-preview__stack">
+        @for (message of preview.props?.messages ?? []; track $index) {
+          <suv-message
+            [text]="message.text"
+            [severity]="message.severity ?? 'info'"
+          />
+        }
+      </div>
+    } @else {
+      @if (!isMessagePreviewClosed()) {
+        <suv-message
+          [text]="preview.props?.text ?? ''"
+          [severity]="preview.props?.severity ?? 'info'"
+          [closable]="preview.props?.closable ?? false"
+          [icon]="preview.props?.icon ?? null"
+          (closed)="handleMessagePreviewClosed()"
+        />
+      } @else if (preview.props?.showEventHint) {
+        <p class="message-preview__event-status" role="status">
+          Message dismissed. The closed event was emitted.
+        </p>
+      }
+    }
+  </div>
+}
+@else if (preview.type === 'timeline') {
+  <div class="timeline-preview">
+    <suv-timeline
+      [value]="preview.props?.value ?? []"
+      [align]="preview.props?.align ?? 'left'"
+      [orientation]="preview.props?.orientation ?? 'vertical'"
+      [connector]="preview.props?.connector ?? 'solid'"
+      [markerSize]="preview.props?.markerSize ?? 'md'"
+      [opposite]="preview.props?.opposite ?? false"
+      [showMarkers]="preview.props?.showMarkers ?? true"
+      [showConnector]="preview.props?.showConnector ?? true"
+      [disabled]="preview.props?.disabled ?? false"
+      [ariaLabel]="preview.props?.ariaLabel ?? 'Timeline'"
+    >
+      @if (preview.props?.customMarker) {
+        <ng-template #markerTemplate let-item let-index="index">
+          <span class="timeline-preview__custom-marker">
+            {{ index + 1 }}
+          </span>
+        </ng-template>
+      }
+
+      @if (preview.props?.customContent) {
+        <ng-template #contentTemplate let-item let-index="index">
+          <div class="timeline-preview__custom-content">
+            <strong>{{ item.title }}</strong>
+            <p>{{ item.content }}</p>
+            <span>Step {{ index + 1 }}</span>
+          </div>
+        </ng-template>
+      }
+
+      @if (preview.props?.customOpposite) {
+        <ng-template #oppositeTemplate let-item let-index="index">
+          <span>{{ item.date }} · {{ index + 1 }}</span>
+        </ng-template>
+      }
+    </suv-timeline>
+  </div>
+}
+@else if (preview.type === 'toast') {
+  <div class="toast-preview">
+    <div class="toast-preview__actions">
+      <button
+        type="button"
+        class="toast-preview__button"
+        (click)="triggerToastPreview()"
+      >
+        Show Toast
+      </button>
+
+      <button
+        type="button"
+        class="toast-preview__button toast-preview__button--secondary"
+        (click)="clearToastPreview()"
+      >
+        Clear Toasts
+      </button>
+    </div>
+
+    <suv-toast
+      [position]="preview.props?.position ?? 'top-right'"
+      [key]="getToastPreviewKey()"
+    />
+  </div>
+}
+@else if (preview.type === 'tooltip') {
+  <div class="tooltip-preview">
+    @if (preview.props?.action === 'manual') {
+      <div class="tooltip-preview__controls">
+        <button
+          type="button"
+          class="tooltip-preview__button"
+          (click)="showTooltip()"
+        >
+          Show tooltip
+        </button>
+
+        <button
+          type="button"
+          class="tooltip-preview__button tooltip-preview__button--secondary"
+          (click)="hideTooltip()"
+        >
+          Hide tooltip
+        </button>
+      </div>
+    }
+
+    <suv-tooltip
+      [content]="preview.props?.content ?? 'Helpful information appears here.'"
+      [placement]="preview.props?.placement ?? 'top'"
+      [triggerMode]="preview.props?.triggerMode ?? 'hover'"
+      [showDelay]="preview.props?.showDelay ?? 300"
+      [hideDelay]="preview.props?.hideDelay ?? 100"
+      [showArrow]="preview.props?.showArrow ?? true"
+      [maxWidth]="preview.props?.maxWidth ?? '240px'"
+      [disabled]="preview.props?.disabled ?? false"
+      [backgroundColor]="preview.props?.backgroundColor ?? null"
+      [textColor]="preview.props?.textColor ?? null"
+      [borderColor]="preview.props?.borderColor ?? null"
+      [visible]="getTooltipVisible()"
+      (visibleChange)="setTooltipVisible($event)"
+      (opened)="handleTooltipOpened()"
+      (closed)="handleTooltipClosed()"
+    >
+      <button type="button" class="tooltip-preview__trigger">
+        {{ preview.props?.action === 'focus'
+          ? 'Focus or hover here'
+          : preview.props?.action === 'click'
+            ? 'Click here'
+            : preview.props?.action === 'manual'
+              ? 'Manually controlled tooltip'
+              : 'Hover over me' }}
+      </button>
+    </suv-tooltip>
+
+    @if (preview.props?.action === 'events') {
+      <p class="tooltip-preview__status" role="status">
+        {{ getTooltipEventStatus() }}
+      </p>
+    }
+  </div>
+}
