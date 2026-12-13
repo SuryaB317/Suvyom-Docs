@@ -9,7 +9,7 @@ const basicExample: DocExample = {
     type: 'card',
     props: {
       title: 'Getting Started',
-      subtitle: 'Welcome to Suvyom UI',
+      subtitle: 'Welcome to Suvyom',
       content: 'Build reusable interfaces with flexible and customizable components.',
     },
   },
@@ -27,7 +27,7 @@ const basicExample: DocExample = {
               language: 'html',
               code: `<suv-card
   title="Getting Started"
-  subtitle="Welcome to Suvyom UI"
+  subtitle="Welcome to Suvyom"
 >
   Build reusable interfaces with flexible and customizable components.
 </suv-card>`,

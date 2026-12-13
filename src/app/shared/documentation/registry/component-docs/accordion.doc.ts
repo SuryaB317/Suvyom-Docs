@@ -8,7 +8,7 @@ const basicExample: DocExample = {
     type: 'accordion',
     props: {
       items: [
-        { id: 'one', title: 'What is Suvyom UI?' },
+        { id: 'one', title: 'What is Suvyom?' },
         { id: 'two', title: 'How do I install it?' },
         { id: 'three', title: 'How do I use the components?' },
       ],
@@ -28,8 +28,8 @@ const basicExample: DocExample = {
               language: 'html',
               code: `
 <suv-accordion>
-  <suv-accordion-item title="What is Suvyom UI?">
-    <p>Suvyom UI is a reusable Angular component library.</p>
+  <suv-accordion-item title="What is Suvyom?">
+    <p>Suvyom is a reusable Angular component library.</p>
   </suv-accordion-item>
 
   <suv-accordion-item title="How do I install it?">

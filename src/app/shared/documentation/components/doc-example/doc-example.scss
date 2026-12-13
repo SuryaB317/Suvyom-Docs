@@ -1,6 +1,7 @@
 
 :host {
   display: block;
+  position: relative;
   width: 100%;
   min-width: 0;
   margin-top: 24px;
@@ -8,6 +9,7 @@
 
 .doc-example {
   display: block;
+  position: relative;
   width: 100%;
   min-width: 0;
   overflow: hidden;
@@ -15,29 +17,33 @@
   border-radius: 12px;
   background: var(--color-surface);
   color: var(--color-text-primary, #f4f4f5);
+}
 
-  &.has-cascade-select {
-    overflow: visible;
-    position: relative;
-  }
-}
-.doc-example.has-cascade-select {
-  .example-preview {
-    justify-content: center;
-    overflow: visible;
-  }
-}
+// Select dropdown overflow
 .doc-example.has-select {
   overflow: visible;
-  position: relative;
+
+  .example-preview {
+    overflow: visible;
+  }
 }
 
-.doc-example.has-select {
+// Cascade Select
+.doc-example.has-cascade-select {
+  overflow: visible;
+
   .example-preview {
     justify-content: center;
     overflow: visible;
   }
 }
+
+// Other components with floating overlays
+.doc-example.has-date-picker,
+.doc-example.has-file-upload {
+  overflow: visible;
+}
+
 .example-header {
   display: flex;
   align-items: flex-start;
@@ -53,7 +59,7 @@
   h3 {
     margin: 0;
     font-size: 1rem;
-    color: var(--color-text-primary, #f4f4f5);
+    color: var(--color-text-primary, #f4f4f4);
     font-weight: 600;
   }
 
@@ -97,7 +103,9 @@
 
 .example-preview {
   display: flex;
+  justify-content: center;
   align-items: center;
+  width: 100%;
   min-height: 180px;
   padding: 28px;
 }
@@ -146,16 +154,18 @@
   flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  padding: 6px 12px;
-  border: 1px solid var(--color-border);
+  min-width: 36px;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
   border-radius: 6px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font-size: 0.75rem;
+  background: transparent;
+  color: var(--color-text-secondary);
   cursor: pointer;
 
   &:hover {
     background: var(--color-surface-secondary);
+    color: var(--color-text-primary);
   }
 
   &.copied {
@@ -190,52 +200,5 @@
 
   .example-preview {
     padding: 20px 14px;
-  }
-}
-.doc-example.has-date-picker {
-  overflow: visible;
-  position: relative;
-}
-.doc-example.has-file-upload {
-  overflow: visible;
-  position: relative;
-}
-.example-preview {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%;
-}
-.doc-example.has-select {
-  overflow: visible;
-  position: relative;
-  z-index: 10;
-
-  .example-preview {
-    position: relative;
-    overflow: visible;
-    z-index: 10;
-  }
-}
-.copy-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 36px;
-  height: 32px;
-  padding: 0 8px;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-
-  &:hover {
-    background: var(--surface-hover);
-    color: var(--text-primary);
-  }
-
-  &.copied {
-    color: var(--success-500);
   }
 }
