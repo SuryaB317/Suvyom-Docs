@@ -532,6 +532,16 @@ export const FILE_UPLOAD_DOCS: DocPage = {
     'A file upload component that supports file browsing, drag and drop, multiple file selection and file validation.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomFileUpload } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

@@ -728,6 +728,16 @@ export const COLOR_PICKER_DOCS: DocPage = {
     'A color selection component that allows users to choose colors using a native color input, enter HEX values, and select from predefined color presets.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomColorPicker } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'basic',
       title: 'Examples',
       type: 'examples',

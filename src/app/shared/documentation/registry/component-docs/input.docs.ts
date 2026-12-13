@@ -487,6 +487,16 @@ export const INPUT_DOCS: DocPage = {
     'Input is a customizable form control with support for multiple input types, sizes, floating labels, helper text, validation states, and projected content.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomInput } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

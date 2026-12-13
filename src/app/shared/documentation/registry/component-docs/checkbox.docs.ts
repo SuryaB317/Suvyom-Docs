@@ -659,6 +659,16 @@ export const CHECKBOX_DOCS: DocPage = {
     'A selection control that allows users to toggle an individual option between checked and unchecked states, with support for indeterminate state, descriptions and validation feedback.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomCheckbox } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'basic',
       title: 'Basic',
       type: 'examples',

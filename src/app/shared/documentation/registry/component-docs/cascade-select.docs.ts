@@ -854,6 +854,16 @@ export const CASCADE_SELECT_DOCS: DocPage = {
     'A hierarchical selection component that allows users to navigate through nested options and select a value from the available levels.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomCascadeSelect } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'basic',
       title: 'Examples',
       type: 'examples',

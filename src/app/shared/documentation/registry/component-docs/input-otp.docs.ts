@@ -415,6 +415,16 @@ export const INPUT_OTP_DOCS: DocPage = {
     'Input OTP provides a segmented input for entering one-time passwords and verification codes, with support for numeric and alphanumeric values, masking, keyboard navigation, and paste handling.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomInputNumber } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

@@ -720,6 +720,16 @@ export const DATE_PICKER_DOCS: DocPage = {
     'A date and time selection component that allows users to select single dates, multiple dates, date ranges and time values.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomDatePicker } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

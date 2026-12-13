@@ -468,6 +468,16 @@ export const INPUT_TAGS_DOCS: DocPage = {
     'Input Tags lets users enter and manage multiple text values as individual tags, with support for custom separators, paste handling, duplicate prevention, and configurable limits.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomInputTags } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

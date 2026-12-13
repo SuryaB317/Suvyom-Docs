@@ -612,6 +612,16 @@ export const SELECT_DOCS: DocPage = {
     'Select provides a customizable dropdown control for choosing one or multiple options. It supports search, grouped options, descriptions, clearable selections, loading states, validation, and Angular Forms integration.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomSelect } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

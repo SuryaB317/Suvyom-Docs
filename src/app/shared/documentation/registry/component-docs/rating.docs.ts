@@ -340,6 +340,16 @@ export const RATING_DOCS: DocPage = {
     'Rating allows users to provide a numerical score using star or heart icons. It supports configurable maximum values, half-step values, readonly and disabled states, and Angular Forms integration.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomRating } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

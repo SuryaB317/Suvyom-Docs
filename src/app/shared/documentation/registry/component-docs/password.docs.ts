@@ -439,6 +439,16 @@ export const PASSWORD_DOCS: DocPage = {
     'Password provides a password input with visibility control, configurable strength evaluation, and live password requirement indicators.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomPassword } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

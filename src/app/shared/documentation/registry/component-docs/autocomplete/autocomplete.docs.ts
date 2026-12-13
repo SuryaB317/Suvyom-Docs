@@ -323,6 +323,17 @@ export const AUTOCOMPLETE_DOCS: DocPage = {
     'An input with a filtered suggestion panel. Users can search options by their label or description and select a matching value.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { FormsModule } from '@angular/forms';
+import { SuvyomAutocomplete, SuvyomAutocompleteOption} from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'basic',
       title: 'Basic',
       type: 'examples',

@@ -624,6 +624,16 @@ export const INPUT_NUMBER_DOCS: DocPage = {
     'Input Number is a numeric form control with locale-aware formatting, currency support, range limits, configurable steps, and increment/decrement controls.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomInputNumber } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

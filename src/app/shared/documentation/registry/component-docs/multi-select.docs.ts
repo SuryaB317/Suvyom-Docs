@@ -575,6 +575,16 @@ export const MULTI_SELECT_DOCS: DocPage = {
     'MultiSelect allows users to select multiple options from a dropdown list. It supports filtering, grouped options, selection limits, chip display, and form integration.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomMultiSelect } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',

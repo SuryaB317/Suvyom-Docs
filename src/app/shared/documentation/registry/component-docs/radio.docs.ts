@@ -464,6 +464,16 @@ export const RADIO_DOCS: DocPage = {
     'Radio buttons allow users to select one option from a set of mutually exclusive choices. Use a standalone radio for an individual option or a radio group to manage a complete selection.',
   sections: [
     {
+  id: 'usage',
+  title: 'Usage',
+  type: 'usage',
+  content: `
+\`\`\`ts
+import { SuvyomRadio, SuvyomRadioGroup } from 'suvyom';
+\`\`\`
+  `,
+},
+    {
       id: 'examples',
       title: 'Examples',
       type: 'examples',
