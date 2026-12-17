@@ -1492,18 +1492,9 @@ Button clicked {{ getButtonClickCount() }} time(s).
     }
   </div>
 }
+
 @else if (preview.type === 'popover') {
   <div class="popover-preview">
-    @if (preview.props?.trigger === 'manual') {
-      <button
-        type="button"
-        class="popover-preview__manual-trigger"
-        (click)="togglePopoverOpen()"
-      >
-        {{ getPopoverOpen() ? 'Close Popover' : 'Open Popover' }}
-      </button>
-    }
-
     <suv-popover
       [open]="getPopoverOpen()"
       (openChange)="setPopoverOpen($event)"
@@ -1528,7 +1519,7 @@ Button clicked {{ getButtonClickCount() }} time(s).
 
       @if (preview.props?.header) {
         <div suv-popover-header>
-          {{ preview.props?.header }}
+          {{ preview.props.header }}
         </div>
       }
 
@@ -1538,12 +1529,13 @@ Button clicked {{ getButtonClickCount() }} time(s).
 
       @if (preview.props?.footer) {
         <div suv-popover-footer>
-          {{ preview.props?.footer }}
+          {{ preview.props.footer }}
         </div>
       }
     </suv-popover>
   </div>
 }
+
 @else if (preview.type === 'carousel') {
   <div class="carousel-preview">
     <suv-carousel
@@ -1589,17 +1581,63 @@ Button clicked {{ getButtonClickCount() }} time(s).
     }
   </div>
 }
+
 @else if (preview.type === 'skeleton') {
   <div class="skeleton-preview">
-    <suv-skeleton
-      [width]="preview.props?.width ?? '100%'"
-      [height]="preview.props?.height ?? '1rem'"
-      [shape]="preview.props?.shape ?? 'rectangle'"
-      [animation]="preview.props?.animation ?? 'pulse'"
-      [borderRadius]="preview.props?.borderRadius ?? null"
-    />
+    @if (preview.props?.layout === 'avatar') {
+      <div class="skeleton-avatar-layout">
+        <suv-skeleton width="64px" height="64px" shape="circle" />
+        <div class="skeleton-avatar-content">
+          <suv-skeleton width="140px" height="14px" />
+          <suv-skeleton width="200px" height="12px" />
+        </div>
+      </div>
+    } @else if (preview.props?.layout === 'card') {
+      <div class="skeleton-card-layout">
+        <suv-skeleton width="100%" height="140px" borderRadius="10px" />
+        <suv-skeleton width="65%" height="16px" />
+        <suv-skeleton width="90%" height="12px" />
+        <suv-skeleton width="75%" height="12px" />
+      </div>
+    } @else if (preview.props?.layout === 'list') {
+      <div class="skeleton-list-layout">
+        @for (item of [1, 2, 3]; track item) {
+          <div class="skeleton-list-item">
+            <suv-skeleton width="42px" height="42px" shape="circle" />
+            <div class="skeleton-list-content">
+              <suv-skeleton width="140px" height="13px" />
+              <suv-skeleton width="200px" height="11px" />
+            </div>
+          </div>
+        }
+      </div>
+    } @else if (preview.props?.layout === 'animations') {
+      <div class="skeleton-animation-layout">
+        <div>
+          <span>Pulse</span>
+          <suv-skeleton width="100%" height="16px" animation="pulse" />
+        </div>
+        <div>
+          <span>Wave</span>
+          <suv-skeleton width="100%" height="16px" animation="wave" />
+        </div>
+        <div>
+          <span>None</span>
+          <suv-skeleton width="100%" height="16px" animation="none" />
+        </div>
+      </div>
+    } @else {
+      <suv-skeleton
+        [width]="preview.props?.width ?? '100%'"
+        [height]="preview.props?.height ?? '1rem'"
+        [shape]="preview.props?.shape ?? 'rectangle'"
+        [animation]="preview.props?.animation ?? 'pulse'"
+        [borderRadius]="preview.props?.borderRadius ?? null"
+      />
+    }
   </div>
 }
+
 @else if (preview.type === 'message') {
   <div class="message-preview">
     @if (preview.props?.messages?.length) {
@@ -1694,18 +1732,84 @@ Button clicked {{ getButtonClickCount() }} time(s).
     />
   </div>
 }
+
 @else if (preview.type === 'tooltip') {
   <div class="tooltip-preview">
-    @if (preview.props?.action === 'manual') {
-      <div class="tooltip-preview__controls">
-        <button
-          type="button"
-          class="tooltip-preview__button"
-          (click)="showTooltip()"
+
+    @if (preview.props?.action === 'placements') {
+      <div class="tooltip-preview__section">
+        <h4>Tooltip placements</h4>
+        <div class="tooltip-preview__controls">
+          @for (placement of ['top', 'bottom', 'left', 'right']; track placement) {
+            <suv-tooltip
+              [content]="'Tooltip on ' + placement"
+
+            >
+              <button type="button" class="tooltip-preview__button">
+                {{ placement | titlecase }}
+              </button>
+            </suv-tooltip>
+          }
+        </div>
+      </div>
+    } @else if (preview.props?.action === 'auto-placement') {
+      <div class="tooltip-preview__section">
+        <h4>Automatic placement</h4>
+        <suv-tooltip
+          content="The component automatically chooses a suitable placement."
+          placement="auto"
         >
+          <button type="button" class="tooltip-preview__button">
+            Automatic placement
+          </button>
+        </suv-tooltip>
+      </div>
+    } @else if (preview.props?.action === 'triggers') {
+      <div class="tooltip-preview__section">
+        <h4>Trigger options</h4>
+        <div class="tooltip-preview__controls">
+          <suv-tooltip content="Appears on hover" triggerMode="hover">
+            <button type="button" class="tooltip-preview__button">Hover</button>
+          </suv-tooltip>
+
+          <suv-tooltip content="Appears on focus" triggerMode="focus">
+            <button type="button" class="tooltip-preview__button">Focus</button>
+          </suv-tooltip>
+
+          <suv-tooltip content="Appears on click" triggerMode="click">
+            <button type="button" class="tooltip-preview__button">Click</button>
+          </suv-tooltip>
+        </div>
+      </div>
+    } @else if (preview.props?.action === 'arrow-delay') {
+      <div class="tooltip-preview__section">
+        <h4>Arrow and delay options</h4>
+        <div class="tooltip-preview__controls">
+          <suv-tooltip
+            content="This tooltip has no directional arrow."
+            [showArrow]="false"
+          >
+            <button type="button" class="tooltip-preview__button">
+              No arrow
+            </button>
+          </suv-tooltip>
+
+          <suv-tooltip
+            content="This tooltip appears after a delay."
+            [showDelay]="800"
+            [hideDelay]="500"
+          >
+            <button type="button" class="tooltip-preview__button">
+              Delayed tooltip
+            </button>
+          </suv-tooltip>
+        </div>
+      </div>
+    } @else if (preview.props?.action === 'manual') {
+      <div class="tooltip-preview__controls">
+        <button type="button" class="tooltip-preview__button" (click)="showTooltip()">
           Show tooltip
         </button>
-
         <button
           type="button"
           class="tooltip-preview__button tooltip-preview__button--secondary"
@@ -1714,40 +1818,67 @@ Button clicked {{ getButtonClickCount() }} time(s).
           Hide tooltip
         </button>
       </div>
-    }
 
-    <suv-tooltip
-      [content]="preview.props?.content ?? 'Helpful information appears here.'"
-      [placement]="preview.props?.placement ?? 'top'"
-      [triggerMode]="preview.props?.triggerMode ?? 'hover'"
-      [showDelay]="preview.props?.showDelay ?? 300"
-      [hideDelay]="preview.props?.hideDelay ?? 100"
-      [showArrow]="preview.props?.showArrow ?? true"
-      [maxWidth]="preview.props?.maxWidth ?? '240px'"
-      [disabled]="preview.props?.disabled ?? false"
-      [backgroundColor]="preview.props?.backgroundColor ?? null"
-      [textColor]="preview.props?.textColor ?? null"
-      [borderColor]="preview.props?.borderColor ?? null"
-      [visible]="getTooltipVisible()"
-      (visibleChange)="setTooltipVisible($event)"
-      (opened)="handleTooltipOpened()"
-      (closed)="handleTooltipClosed()"
-    >
-      <button type="button" class="tooltip-preview__trigger">
-        {{ preview.props?.action === 'focus'
-          ? 'Focus or hover here'
-          : preview.props?.action === 'click'
-            ? 'Click here'
-            : preview.props?.action === 'manual'
-              ? 'Manually controlled tooltip'
-              : 'Hover over me' }}
-      </button>
-    </suv-tooltip>
+      <suv-tooltip
+        [content]="preview.props?.content ?? 'Helpful information appears here.'"
+        triggerMode="manual"
+        [visible]="getTooltipVisible()"
+        (visibleChange)="setTooltipVisible($event)"
+      >
+        <button type="button" class="tooltip-preview__trigger">
+          Manually controlled tooltip
+        </button>
+      </suv-tooltip>
+    } @else if (preview.props?.action === 'custom-colors') {
+      <suv-tooltip
+        content="A tooltip with custom colors."
+        backgroundColor="#312e81"
+        textColor="#ffffff"
+        borderColor="#6366f1"
+      >
+        <button type="button" class="tooltip-preview__button">
+          Custom colors
+        </button>
+      </suv-tooltip>
+    } @else if (preview.props?.action === 'events') {
+      <suv-tooltip
+        content="Interact with this trigger to emit events."
+        (opened)="handleTooltipOpened()"
+        (closed)="handleTooltipClosed()"
+      >
+        <button type="button" class="tooltip-preview__button">
+          Hover over me
+        </button>
+      </suv-tooltip>
 
-    @if (preview.props?.action === 'events') {
       <p class="tooltip-preview__status" role="status">
         {{ getTooltipEventStatus() }}
       </p>
     }
+@else if (preview.props?.action === 'max-width') {
+  <div class="tooltip-preview">
+    <suv-tooltip
+      [content]="preview.props?.content ?? 'Tooltip content'"
+      [maxWidth]="preview.props?.maxWidth ?? '150px'"
+    >
+      <button type="button" class="tooltip-preview__button">
+        Hover over me
+      </button>
+    </suv-tooltip>
+  </div>
+} @else if (preview.props?.action === 'disabled') {
+  <div class="tooltip-preview">
+    <suv-tooltip
+      [content]="preview.props?.content ?? 'This tooltip is disabled.'"
+      [disabled]="preview.props?.disabled ?? true"
+    >
+      <button type="button" class="tooltip-preview__button">
+        Hover over me
+      </button>
+    </suv-tooltip>
+  </div>
+}
+
+
   </div>
 }

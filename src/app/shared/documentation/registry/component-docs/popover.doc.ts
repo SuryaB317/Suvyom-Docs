@@ -401,6 +401,46 @@ const projectionExample: DocExample = {
   ],
 };
 
+const autoPlacementExample: DocExample = {
+  id: 'auto-placement',
+  title: 'Automatic Placement',
+  description: 'Let the component choose a suitable position based on available space.',
+  preview: {
+    type: 'popover',
+    props: {
+      placement: 'auto',
+      trigger: 'click',
+      triggerLabel: 'Auto Placement',
+      content: 'The component automatically chooses a suitable placement.',
+    },
+  },
+  variants: [
+    {
+      id: 'default',
+      label: 'Automatic Placement',
+      codeGroups: [
+        {
+          id: 'template',
+          label: 'Template',
+          files: [
+            {
+              fileName: 'example.html',
+              language: 'html',
+              code: `<suv-popover placement="auto">
+  <button type="button" suv-popover-trigger>
+    Auto Placement
+  </button>
+
+  <p>The component automatically chooses a suitable placement.</p>
+</suv-popover>`,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
 export const POPOVER_DOCS: DocPage = {
   title: 'Popover',
   description:
@@ -430,6 +470,7 @@ import { SuvyomPopover } from 'suvyom';
         dismissalExample,
         triggerClickExample,
         projectionExample,
+        autoPlacementExample
       ],
     },
     {

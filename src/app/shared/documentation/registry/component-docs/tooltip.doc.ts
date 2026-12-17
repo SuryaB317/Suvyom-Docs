@@ -1,88 +1,42 @@
+
 import { DocExample, DocPage } from '../../models';
 
-const basicExample: DocExample = {
-  id: 'basic',
-  title: 'Basic',
-  description: 'Display helpful information when the user hovers over a trigger.',
-  preview: {
-    type: 'tooltip',
-    props: {
-      action: 'basic',
-      content: 'This is a helpful tooltip.',
-    },
-  },
-  variants: [
-    {
-      id: 'default',
-      label: 'Default',
-      codeGroups: [
-        {
-          id: 'basic-usage',
-          label: 'Basic usage',
-          files: [
-            {
-              fileName: 'example.html',
-              language: 'html',
-              code: `<suv-tooltip content="This is a helpful tooltip.">
-  <button type="button">Hover over me</button>
-</suv-tooltip>`,
-            },
-          ],
-        },
-      ],
-    },
-  ],
-};
-
+// 1. Tooltip Placements
 const placementExample: DocExample = {
-  id: 'placement',
-  title: 'Placement',
+  id: 'placements',
+  title: 'Tooltip Placements',
   description: 'Choose where the tooltip appears relative to its trigger.',
   preview: {
     type: 'tooltip',
     props: {
-      action: 'placement',
-      placement: 'bottom',
-      content: 'This tooltip appears below the trigger.',
+      action: 'placements',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Placements',
       codeGroups: [
         {
-          id: 'placement',
-          label: 'Placement options',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
               language: 'html',
-              code: `<suv-tooltip
-  content="Tooltip on top"
-  placement="top"
->
+              code: `<suv-tooltip content="Tooltip on top" placement="top">
   <button type="button">Top</button>
 </suv-tooltip>
 
-<suv-tooltip
-  content="Tooltip on bottom"
-  placement="bottom"
->
+<suv-tooltip content="Tooltip on bottom" placement="bottom">
   <button type="button">Bottom</button>
 </suv-tooltip>
 
-<suv-tooltip
-  content="Tooltip on left"
-  placement="left"
->
+<suv-tooltip content="Tooltip on left" placement="left">
   <button type="button">Left</button>
 </suv-tooltip>
 
-<suv-tooltip
-  content="Tooltip on right"
-  placement="right"
->
+<suv-tooltip content="Tooltip on right" placement="right">
   <button type="button">Right</button>
 </suv-tooltip>`,
             },
@@ -93,26 +47,25 @@ const placementExample: DocExample = {
   ],
 };
 
+// 2. Automatic Placement
 const autoPlacementExample: DocExample = {
   id: 'auto-placement',
-  title: 'Automatic placement',
-  description: 'Let the component select a suitable placement based on available viewport space.',
+  title: 'Automatic Placement',
+  description: 'Let the component choose a suitable placement based on available viewport space.',
   preview: {
     type: 'tooltip',
     props: {
       action: 'auto-placement',
-      placement: 'auto',
-      content: 'The component chooses the available placement.',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Automatic',
       codeGroups: [
         {
-          id: 'auto-placement',
-          label: 'Automatic placement',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -121,7 +74,7 @@ const autoPlacementExample: DocExample = {
   content="Automatically positioned tooltip"
   placement="auto"
 >
-  <button type="button">Hover over me</button>
+  <button type="button">Automatic placement</button>
 </suv-tooltip>`,
             },
           ],
@@ -131,35 +84,39 @@ const autoPlacementExample: DocExample = {
   ],
 };
 
-const focusExample: DocExample = {
-  id: 'focus',
-  title: 'Focus trigger',
-  description: 'Show the tooltip when the trigger receives keyboard focus.',
+// 3. Trigger Options
+const triggerExample: DocExample = {
+  id: 'triggers',
+  title: 'Trigger Options',
+  description: 'Choose how users interact with the tooltip trigger.',
   preview: {
     type: 'tooltip',
     props: {
-      action: 'focus',
-      triggerMode: 'focus',
-      content: 'This tooltip appears on focus.',
+      action: 'triggers',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Triggers',
       codeGroups: [
         {
-          id: 'focus',
-          label: 'Focus trigger',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
               language: 'html',
-              code: `<suv-tooltip
-  content="This tooltip appears on focus."
-  triggerMode="focus"
->
-  <button type="button">Focus this button</button>
+              code: `<suv-tooltip content="Appears on hover" triggerMode="hover">
+  <button type="button">Hover</button>
+</suv-tooltip>
+
+<suv-tooltip content="Appears on focus" triggerMode="focus">
+  <button type="button">Focus</button>
+</suv-tooltip>
+
+<suv-tooltip content="Appears on click" triggerMode="click">
+  <button type="button">Click</button>
 </suv-tooltip>`,
             },
           ],
@@ -169,104 +126,25 @@ const focusExample: DocExample = {
   ],
 };
 
-const clickExample: DocExample = {
-  id: 'click',
-  title: 'Click trigger',
-  description: 'Toggle tooltip visibility when the trigger is clicked.',
+// 4. Arrow and Delay
+const arrowDelayExample: DocExample = {
+  id: 'arrow-delay',
+  title: 'Arrow and Delay Options',
+  description: 'Control arrow visibility and configure tooltip display delays.',
   preview: {
     type: 'tooltip',
     props: {
-      action: 'click',
-      triggerMode: 'click',
-      content: 'Click the trigger again to close this tooltip.',
+      action: 'arrow-delay',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Arrow and Delay',
       codeGroups: [
         {
-          id: 'click',
-          label: 'Click trigger',
-          files: [
-            {
-              fileName: 'example.html',
-              language: 'html',
-              code: `<suv-tooltip
-  content="Click the trigger again to close."
-  triggerMode="click"
->
-  <button type="button">Click me</button>
-</suv-tooltip>`,
-            },
-          ],
-        },
-      ],
-    },
-  ],
-};
-
-const delayExample: DocExample = {
-  id: 'delay',
-  title: 'Show and hide delays',
-  description: 'Configure how long the pointer must remain over the trigger before showing or hiding the tooltip.',
-  preview: {
-    type: 'tooltip',
-    props: {
-      action: 'delay',
-      showDelay: 800,
-      hideDelay: 500,
-      content: 'This tooltip has custom show and hide delays.',
-    },
-  },
-  variants: [
-    {
-      id: 'default',
-      label: 'Default',
-      codeGroups: [
-        {
-          id: 'delay',
-          label: 'Delay configuration',
-          files: [
-            {
-              fileName: 'example.html',
-              language: 'html',
-              code: `<suv-tooltip
-  content="Tooltip with custom delays"
-  [showDelay]="800"
-  [hideDelay]="500"
->
-  <button type="button">Hover over me</button>
-</suv-tooltip>`,
-            },
-          ],
-        },
-      ],
-    },
-  ],
-};
-
-const noArrowExample: DocExample = {
-  id: 'no-arrow',
-  title: 'Without arrow',
-  description: 'Hide the directional arrow displayed beside the tooltip.',
-  preview: {
-    type: 'tooltip',
-    props: {
-      action: 'no-arrow',
-      showArrow: false,
-      content: 'This tooltip does not have an arrow.',
-    },
-  },
-  variants: [
-    {
-      id: 'default',
-      label: 'Default',
-      codeGroups: [
-        {
-          id: 'no-arrow',
-          label: 'Hide arrow',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -275,7 +153,15 @@ const noArrowExample: DocExample = {
   content="Tooltip without an arrow"
   [showArrow]="false"
 >
-  <button type="button">Hover over me</button>
+  <button type="button">No arrow</button>
+</suv-tooltip>
+
+<suv-tooltip
+  content="Tooltip with custom delays"
+  [showDelay]="800"
+  [hideDelay]="500"
+>
+  <button type="button">Delayed tooltip</button>
 </suv-tooltip>`,
             },
           ],
@@ -285,26 +171,28 @@ const noArrowExample: DocExample = {
   ],
 };
 
+// 5. Maximum Width
 const maxWidthExample: DocExample = {
   id: 'max-width',
-  title: 'Maximum width',
-  description: 'Control the maximum width of the tooltip content.',
+  title: 'Maximum Width',
+  description: 'Control the maximum width of tooltip content.',
   preview: {
     type: 'tooltip',
     props: {
       action: 'max-width',
       maxWidth: '150px',
-      content: 'This tooltip has a smaller maximum width so that longer content wraps onto multiple lines.',
+      content:
+        'This is a longer tooltip message that wraps onto multiple lines.',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Maximum Width',
       codeGroups: [
         {
-          id: 'max-width',
-          label: 'Maximum width',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -323,9 +211,10 @@ const maxWidthExample: DocExample = {
   ],
 };
 
+// 6. Disabled
 const disabledExample: DocExample = {
   id: 'disabled',
-  title: 'Disabled',
+  title: 'Disabled Tooltip',
   description: 'Prevent the tooltip from becoming visible.',
   preview: {
     type: 'tooltip',
@@ -338,11 +227,11 @@ const disabledExample: DocExample = {
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Disabled',
       codeGroups: [
         {
-          id: 'disabled',
-          label: 'Disabled tooltip',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -361,26 +250,26 @@ const disabledExample: DocExample = {
   ],
 };
 
+// 7. Manual Visibility
 const manualExample: DocExample = {
   id: 'manual',
-  title: 'Manual visibility',
-  description: 'Control tooltip visibility programmatically through its visible model.',
+  title: 'Manual Visibility',
+  description: 'Control tooltip visibility programmatically.',
   preview: {
     type: 'tooltip',
     props: {
       action: 'manual',
-      triggerMode: 'manual',
       content: 'This tooltip is controlled externally.',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Manual',
       codeGroups: [
         {
-          id: 'manual',
-          label: 'Manual visibility',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -413,10 +302,11 @@ const manualExample: DocExample = {
   ],
 };
 
+// 8. Custom Colors
 const customColorsExample: DocExample = {
   id: 'custom-colors',
-  title: 'Custom colors',
-  description: 'Customize the tooltip background, text, and border colors.',
+  title: 'Custom Colors',
+  description: 'Customize the tooltip background, text and border colors.',
   preview: {
     type: 'tooltip',
     props: {
@@ -424,17 +314,16 @@ const customColorsExample: DocExample = {
       backgroundColor: '#312e81',
       textColor: '#ffffff',
       borderColor: '#6366f1',
-      content: 'A tooltip with custom colors.',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Custom Colors',
       codeGroups: [
         {
-          id: 'custom-colors',
-          label: 'Custom colors',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -445,7 +334,7 @@ const customColorsExample: DocExample = {
   textColor="#ffffff"
   borderColor="#6366f1"
 >
-  <button type="button">Hover over me</button>
+  <button type="button">Custom colors</button>
 </suv-tooltip>`,
             },
           ],
@@ -455,10 +344,12 @@ const customColorsExample: DocExample = {
   ],
 };
 
+// 9. Events
+
 const eventsExample: DocExample = {
   id: 'events',
-  title: 'Events',
-  description: 'Listen for the opened and closed events emitted by the tooltip.',
+  title: 'Tooltip Events',
+  description: 'Listen for events when the tooltip opens and closes.',
   preview: {
     type: 'tooltip',
     props: {
@@ -469,11 +360,11 @@ const eventsExample: DocExample = {
   variants: [
     {
       id: 'default',
-      label: 'Default',
+      label: 'Events',
       codeGroups: [
         {
-          id: 'events',
-          label: 'Tooltip events',
+          id: 'template',
+          label: 'Template',
           files: [
             {
               fileName: 'example.html',
@@ -504,10 +395,12 @@ handleClosed(): void {
   ],
 };
 
+
 export const TOOLTIP_DOCS: DocPage = {
   title: 'Tooltip',
   description:
     'A contextual overlay that displays helpful information when users hover, focus, or click a trigger element.',
+
   sections: [
     {
       id: 'usage',
@@ -524,13 +417,10 @@ import { SuvyomTooltip } from 'suvyom';
       title: 'Examples',
       type: 'examples',
       examples: [
-        basicExample,
         placementExample,
         autoPlacementExample,
-        focusExample,
-        clickExample,
-        delayExample,
-        noArrowExample,
+        triggerExample,
+        arrowDelayExample,
         maxWidthExample,
         disabledExample,
         manualExample,

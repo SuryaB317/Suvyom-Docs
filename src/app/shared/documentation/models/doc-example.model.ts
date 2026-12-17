@@ -287,6 +287,7 @@ export interface TimelinePreviewConfig {
 }
 
 
+
 export interface TooltipPreviewConfig {
   type: 'tooltip';
 
@@ -302,21 +303,25 @@ export interface TooltipPreviewConfig {
     backgroundColor?: string | null;
     textColor?: string | null;
     borderColor?: string | null;
-    action?:
-      | 'basic'
-      | 'placement'
-      | 'auto-placement'
-      | 'focus'
-      | 'click'
-      | 'delay'
-      | 'no-arrow'
-      | 'max-width'
-      | 'disabled'
-      | 'manual'
-      | 'custom-colors'
-      | 'events';
+action?:
+  | 'basic'
+  | 'placement'
+  | 'placements'
+  | 'auto-placement'
+  | 'focus'
+  | 'click'
+  | 'triggers'
+  | 'delay'
+  | 'arrow-delay'
+  | 'no-arrow'
+  | 'max-width'
+  | 'disabled'
+  | 'manual'
+  | 'custom-colors'
+  | 'events';
   };
 }
+
 
 export type ToastPreviewAction =
   | 'basic'
@@ -366,6 +371,7 @@ export interface GalleryPreviewItem {
   alt?: string;
   title?: string;
 }
+
 export interface SkeletonPreviewConfig {
   type: 'skeleton';
   props?: {
@@ -374,8 +380,10 @@ export interface SkeletonPreviewConfig {
     shape?: 'rectangle' | 'circle';
     animation?: 'pulse' | 'wave' | 'none';
     borderRadius?: string | null;
+    layout?: 'avatar' | 'card' | 'list' | 'animations';
   };
 }
+
 export interface GalleryPreviewConfig {
   type: 'gallery';
   props?: {
@@ -384,6 +392,7 @@ export interface GalleryPreviewConfig {
     showThumbnails?: boolean;
   };
 }
+
 export interface PopoverPreviewConfig {
   type: 'popover';
   props?: {
@@ -404,6 +413,7 @@ export interface PopoverPreviewConfig {
     footer?: string;
   };
 }
+
 export interface ConfirmDialogPreviewConfig {
   type: 'confirm-dialog';
   props?: {

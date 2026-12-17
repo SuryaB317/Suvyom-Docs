@@ -291,6 +291,78 @@ const customShortcutExample: DocExample = {
   ],
 };
 
+const basicContextMenuExample: DocExample = {
+  id: 'basic-context-menu',
+  title: 'Basic Context Menu',
+  description: 'Right-click an element to open its context menu.',
+  preview: {
+    type: 'context-menu',
+    props: {
+      ariaLabel: 'Context menu',
+      items: [
+        {
+          label: 'Edit',
+          icon: 'pencil',
+          command: () => console.log('Edit selected'),
+        },
+        {
+          label: 'Delete',
+          icon: 'trash-2',
+          command: () => console.log('Delete selected'),
+        },
+      ],
+    },
+  },
+  variants: [
+    {
+      id: 'default',
+      label: 'Basic',
+      codeGroups: [
+        {
+          id: 'template',
+          label: 'Template',
+          files: [
+            {
+              fileName: 'example.html',
+              language: 'html',
+              code: `<suv-context-menu [items]="contextMenuItems">
+  <div class="context-menu-demo">
+    Right-click here to open the context menu
+  </div>
+</suv-context-menu>`,
+            },
+          ],
+        },
+        {
+          id: 'component',
+          label: 'Component',
+          files: [
+            {
+              fileName: 'example.ts',
+              language: 'typescript',
+              code: `import { SuvyomContextMenu } from 'suvyom';
+
+contextMenuItems = [
+  {
+    label: 'Edit',
+    icon: 'pencil',
+    command: () => console.log('Edit selected'),
+  },
+  {
+    label: 'Delete',
+    icon: 'trash',
+    command: () => console.log('Delete selected'),
+  },
+];`,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+
 const customPlaceholderExample: DocExample = {
   id: 'custom-placeholder',
   title: 'Custom Search Placeholder',
@@ -357,6 +429,7 @@ import { SuvyomCommandMenu } from 'suvyom';
         disabledCommandsExample,
         customShortcutExample,
         customPlaceholderExample,
+        basicContextMenuExample
       ],
     },
     {

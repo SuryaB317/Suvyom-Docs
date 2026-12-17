@@ -1,3 +1,4 @@
+
 import { DocExample, DocPage } from '../../models';
 
 const basicExample: DocExample = {
@@ -124,22 +125,20 @@ const dimensionsExample: DocExample = {
   ],
 };
 
-const pulseExample: DocExample = {
-  id: 'pulse',
-  title: 'Pulse Animation',
-  description: 'The default animation gently changes the placeholder opacity.',
+const avatarExample: DocExample = {
+  id: 'avatar',
+  title: 'Avatar Loading',
+  description: 'Combine circular and rectangular placeholders for profile loading states.',
   preview: {
     type: 'skeleton',
     props: {
-      width: '100%',
-      height: '1.25rem',
-      animation: 'pulse',
+      layout: 'avatar',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Pulse',
+      label: 'Avatar',
       codeGroups: [
         {
           id: 'template',
@@ -148,7 +147,39 @@ const pulseExample: DocExample = {
             {
               fileName: 'example.html',
               language: 'html',
-              code: `<suv-skeleton animation="pulse" />`,
+              code: `<div class="profile-skeleton">
+  <suv-skeleton
+    width="64px"
+    height="64px"
+    shape="circle"
+  />
+
+  <div class="profile-skeleton__content">
+    <suv-skeleton width="140px" height="14px" />
+    <suv-skeleton width="200px" height="12px" />
+  </div>
+</div>`,
+            },
+          ],
+        },
+        {
+          id: 'styles',
+          label: 'Styles',
+          files: [
+            {
+              fileName: 'example.scss',
+              language: 'scss',
+              code: `.profile-skeleton {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.profile-skeleton__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}`,
             },
           ],
         },
@@ -157,22 +188,20 @@ const pulseExample: DocExample = {
   ],
 };
 
-const waveExample: DocExample = {
-  id: 'wave',
-  title: 'Wave Animation',
-  description: 'Use the wave animation to display a moving highlight across the placeholder.',
+const cardExample: DocExample = {
+  id: 'card',
+  title: 'Card Skeleton',
+  description: 'Create a loading placeholder for cards containing images and text.',
   preview: {
     type: 'skeleton',
     props: {
-      width: '100%',
-      height: '1.25rem',
-      animation: 'wave',
+      layout: 'card',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Wave',
+      label: 'Card',
       codeGroups: [
         {
           id: 'template',
@@ -181,7 +210,34 @@ const waveExample: DocExample = {
             {
               fileName: 'example.html',
               language: 'html',
-              code: `<suv-skeleton animation="wave" />`,
+              code: `<div class="card-skeleton">
+  <suv-skeleton
+    width="100%"
+    height="140px"
+    borderRadius="10px"
+  />
+
+  <suv-skeleton width="65%" height="16px" />
+  <suv-skeleton width="90%" height="12px" />
+  <suv-skeleton width="75%" height="12px" />
+</div>`,
+            },
+          ],
+        },
+        {
+          id: 'styles',
+          label: 'Styles',
+          files: [
+            {
+              fileName: 'example.scss',
+              language: 'scss',
+              code: `.card-skeleton {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 360px;
+  gap: 0.875rem;
+}`,
             },
           ],
         },
@@ -190,22 +246,20 @@ const waveExample: DocExample = {
   ],
 };
 
-const noAnimationExample: DocExample = {
-  id: 'no-animation',
-  title: 'No Animation',
-  description: 'Disable animation when a static loading placeholder is preferred.',
+const listExample: DocExample = {
+  id: 'list',
+  title: 'List Skeleton',
+  description: 'Display multiple loading rows with avatar and text placeholders.',
   preview: {
     type: 'skeleton',
     props: {
-      width: '100%',
-      height: '1.25rem',
-      animation: 'none',
+      layout: 'list',
     },
   },
   variants: [
     {
       id: 'default',
-      label: 'Static',
+      label: 'List',
       codeGroups: [
         {
           id: 'template',
@@ -214,7 +268,95 @@ const noAnimationExample: DocExample = {
             {
               fileName: 'example.html',
               language: 'html',
-              code: `<suv-skeleton animation="none" />`,
+              code: `<div class="list-skeleton">
+  @for (item of [1, 2, 3]; track item) {
+    <div class="list-skeleton__item">
+      <suv-skeleton
+        width="42px"
+        height="42px"
+        shape="circle"
+      />
+
+      <div class="list-skeleton__content">
+        <suv-skeleton width="140px" height="13px" />
+        <suv-skeleton width="200px" height="11px" />
+      </div>
+    </div>
+  }
+</div>`,
+            },
+          ],
+        },
+        {
+          id: 'styles',
+          label: 'Styles',
+          files: [
+            {
+              fileName: 'example.scss',
+              language: 'scss',
+              code: `.list-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.list-skeleton__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.list-skeleton__content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}`,
+            },
+          ],
+        },
+      ],
+    },
+  ],
+};
+
+const animationExample: DocExample = {
+  id: 'animations',
+  title: 'Animation Variants',
+  description: 'Compare pulse, wave and static skeleton animations.',
+  preview: {
+    type: 'skeleton',
+    props: {
+      layout: 'animations',
+    },
+  },
+  variants: [
+    {
+      id: 'default',
+      label: 'Animations',
+      codeGroups: [
+        {
+          id: 'template',
+          label: 'Template',
+          files: [
+            {
+              fileName: 'example.html',
+              language: 'html',
+              code: `<div class="animation-examples">
+  <div>
+    <span>Pulse</span>
+    <suv-skeleton animation="pulse" />
+  </div>
+
+  <div>
+    <span>Wave</span>
+    <suv-skeleton animation="wave" />
+  </div>
+
+  <div>
+    <span>No Animation</span>
+    <suv-skeleton animation="none" />
+  </div>
+</div>`,
             },
           ],
         },
@@ -227,6 +369,7 @@ export const SKELETON_DOCS: DocPage = {
   title: 'Skeleton',
   description:
     'A loading placeholder that represents content before it becomes available, with configurable dimensions, shape, and animation.',
+
   sections: [
     {
       id: 'usage',
@@ -246,9 +389,10 @@ import { SuvyomSkeleton } from 'suvyom';
         basicExample,
         circleExample,
         dimensionsExample,
-        pulseExample,
-        waveExample,
-        noAnimationExample,
+        avatarExample,
+        cardExample,
+        listExample,
+        animationExample,
       ],
     },
     {

@@ -77,11 +77,13 @@ import {
   SuvyomToast,
   SuvyomTooltip,
 } from 'suvyom';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-doc-preview',
   standalone: true,
   imports: [
+    CommonModule,
     FormsModule,
     SuvyomAutocomplete,
     SuvyomCascadeSelect,

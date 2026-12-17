@@ -1,1 +1,204 @@
-<p>getting-started-page works!</p>
+<article class="getting-started">
+  <header class="page-header">
+    <span class="eyebrow">GETTING STARTED</span>
+
+    <h1>Introduction</h1>
+
+    <p class="page-description">
+      Welcome to Suvyom — a reusable Angular component library designed
+      to help you build consistent, accessible, and beautiful user interfaces.
+    </p>
+
+    <div class="version-info">
+      <span class="version-badge">v0.0.2</span>
+      <span>Angular Component Library</span>
+    </div>
+  </header>
+
+  <section class="content-section">
+    <h2>What is Suvyom?</h2>
+
+    <p>
+      Suvyom provides a collection of reusable Angular components,
+      design tokens, and styling foundations that simplify application
+      development.
+    </p>
+
+    <p>
+      Instead of building common interface elements from scratch,
+      you can use ready-made components and customize their appearance
+      to match your application's design.
+    </p>
+  </section>
+
+  <section class="content-section">
+    <h2>Key features</h2>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">◈</div>
+        <h3>Reusable Components</h3>
+        <p>
+          Ready-to-use UI components for common application requirements.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">◐</div>
+        <h3>Theme Support</h3>
+        <p>
+          Built-in light and dark themes with customizable design tokens.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">◇</div>
+        <h3>Consistent Design</h3>
+        <p>
+          Shared design foundations for a consistent application experience.
+        </p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⌘</div>
+        <h3>Angular Ready</h3>
+        <p>
+          Designed to integrate with modern Angular applications.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Installation</h2>
+
+    <p>
+      Install Suvyom directly from npm using your preferred package manager.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span>Terminal</span>
+        <span class="code-language">BASH</span>
+      </div>
+
+      <pre><code>npm install suvyom</code></pre>
+    </div>
+
+    <p>
+      Once the installation is complete, you can import Suvyom styles
+      into your Angular application.
+    </p>
+  </section>
+
+  <section class="content-section">
+    <h2>Stylesheet setup</h2>
+
+    <p>
+      Add the Suvyom stylesheet to your application's global
+      <code>styles.scss</code> file.
+    </p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span>styles.scss</span>
+        <span class="code-language">SCSS</span>
+      </div>
+
+      <pre><code>@import 'suvyom/styles/index.css';</code></pre>
+    </div>
+
+    <p>
+      This makes the library's foundational styles, design tokens,
+      and theme styles available to your application.
+    </p>
+  </section>
+
+  <section class="content-section">
+    <h2>Using components</h2>
+
+    <p>
+      Suvyom components are designed to be imported and used
+      within Angular applications.
+    </p>
+
+    <ol class="steps-list">
+      <li>
+        <strong>Install the package</strong>
+        <p>Add Suvyom to your Angular project.</p>
+      </li>
+
+      <li>
+        <strong>Import the required component</strong>
+        <p>Use the component's exported Angular API.</p>
+      </li>
+
+      <li>
+        <strong>Add it to your template</strong>
+        <p>Configure its available inputs and outputs.</p>
+      </li>
+
+      <li>
+        <strong>Customize your application</strong>
+        <p>Use the available themes and design tokens.</p>
+      </li>
+    </ol>
+
+    <div class="info-note">
+      <span class="note-icon">ⓘ</span>
+      <p>
+        Each component documentation page includes its import instructions,
+        available properties, events, examples, and usage details.
+        Refer to the individual component pages for exact APIs.
+      </p>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2>Theming</h2>
+
+    <p>
+      Suvyom includes a design token foundation that helps maintain
+      consistent colors, spacing, typography, and component styling.
+    </p>
+
+    <p>
+      The library also provides light and dark theme styles.
+      You can use these foundations to create a consistent visual
+      experience throughout your application.
+    </p>
+  </section>
+  <section class="content-section">
+  <h2>Explore the documentation</h2>
+
+  <p>
+    Ready to get started? Explore the available components and learn
+    how to integrate them into your application.
+  </p>
+
+  <div
+    class="explore-card"
+    role="link"
+    tabindex="0"
+    (click)="goToComponent()"
+    (keydown.enter)="goToComponent()"
+    (keydown.space)="$event.preventDefault(); goToComponent()"
+  >
+    <div>
+      <h3>Explore Components</h3>
+      <p>
+        Browse component examples, APIs, properties, and implementation
+        guides.
+      </p>
+    </div>
+
+    <span class="explore-arrow">→</span>
+  </div>
+</section>
+
+  <footer class="page-footer">
+    <p>
+      Suvyom · Built for developers, designed for consistency.
+    </p>
+  </footer>
+</article>
