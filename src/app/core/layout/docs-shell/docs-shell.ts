@@ -20,10 +20,11 @@ import {
   getComponentBySlug,
 } from '../../models/component-registry';
 import { ThemeService } from '../../services/theme.service';
+import { ThemeCustomizer } from '../../../components/theme-customizer/theme-customizer';
 
 @Component({
   selector: 'app-docs-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ThemeCustomizer],
   templateUrl: './docs-shell.html',
   styleUrl: './docs-shell.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,0 +1,113 @@
+
+<div class="theme-customizer">
+
+  <button
+    class="customizer-trigger"
+    type="button"
+    aria-label="Open theme customizer"
+    [attr.aria-expanded]="isOpen()"
+    (click)="togglePanel()"
+  >
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 3v3"></path>
+      <path d="M21 12h-3"></path>
+      <path d="M12 21v-3"></path>
+      <path d="M3 12h3"></path>
+      <circle cx="12" cy="12" r="3"></circle>
+    </svg>
+  </button>
+
+  @if (isOpen()) {
+    <div class="customizer-panel">
+
+      <section class="customizer-section">
+        <h3>Primary</h3>
+
+        <div class="color-palette">
+          @for (color of primaryColors; track color) {
+            <button
+              class="color-swatch"
+              type="button"
+              [style.backgroundColor]="color"
+              [class.selected]="isPrimarySelected(color)"
+              [attr.aria-label]="'Select primary color ' + color"
+              [attr.aria-pressed]="isPrimarySelected(color)"
+              (click)="selectPrimary(color)"
+            >
+              @if (isPrimarySelected(color)) {
+                <span class="swatch-check"></span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="customizer-section">
+        <h3>Surface</h3>
+
+        <div class="color-palette">
+          @for (color of surfaceColors; track color) {
+            <button
+              class="color-swatch"
+              type="button"
+              [style.backgroundColor]="color"
+              [class.selected]="isSurfaceSelected(color)"
+              [attr.aria-label]="'Select surface color ' + color"
+              [attr.aria-pressed]="isSurfaceSelected(color)"
+              (click)="selectSurface(color)"
+            >
+              @if (isSurfaceSelected(color)) {
+                <span class="swatch-check"></span>
+              }
+            </button>
+          }
+        </div>
+      </section>
+
+      <!-- <section class="customizer-section">
+        <h3>Theme</h3>
+
+        <div class="preset-selector">
+          @for (preset of presets; track preset) {
+            <button
+              type="button"
+              class="preset-button"
+              [class.active]="preset === 'Aura'"
+              [attr.aria-pressed]="preset === 'Aura'"
+            >
+              {{ preset }}
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="customizer-section customizer-ripple">
+        <h3>Ripple</h3>
+
+        <button
+          type="button"
+          class="ripple-switch"
+          role="switch"
+          [attr.aria-checked]="customization().ripple"
+          [class.enabled]="customization().ripple"
+          (click)="toggleRipple(!customization().ripple)"
+        >
+          <span></span>
+        </button>
+      </section> -->
+
+    </div>
+  }
+
+</div>

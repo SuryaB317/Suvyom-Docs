@@ -1,10 +1,18 @@
 <div class="gallery-page">
   <header class="gallery-header">
-    <a class="gallery-brand" routerLink="/" aria-label="Suvyom home">
+    <!-- <a class="gallery-brand" routerLink="/" aria-label="Suvyom home">
       <span class="brand-mark">S</span>
       <span>Suvyom</span>
-    </a>
+    </a> -->
+<span class="window-label">
+  <img  class="docs-brand__logo"  [src]="theme() === 'dark'
+      ? 'assets/images/suvyom-logo-dark.png'
+      : 'assets/images/suvyom-logo.png'
+  "
+  alt="Suvyom UI Component Library"
+/>
 
+</span>
     <nav class="header-nav" aria-label="Main navigation">
       <a routerLink="/" >Home</a>
       <a routerLink="/getting-started">Documentation</a>
